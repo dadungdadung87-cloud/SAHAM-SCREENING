@@ -1,116 +1,116 @@
 {
-    "stempel_data": "2026-11-27 15:44:01",
+    "stempel_data": "2026-11-30 15:44:02",
     "versi": "v6.1",
     "keranjang": {
         "RUMUS 1": [
             "BUMI",
-            "BRMS",
-            "DEWA",
-            "NETV",
-            "PSDN"
+            "ENRG",
+            "BBKP",
+            "ISAP",
+            "MANG"
         ],
         "RUMUS 2": [
-            "NETV",
-            "PSDN",
-            "OLIV",
-            "SOSS",
-            "YULE"
+            "ENRG",
+            "ISAP",
+            "AEGS",
+            "WIDI",
+            "GGRM"
         ],
         "RUMUS 3": [
-            "NETV",
-            "PSDN",
-            "ALII",
-            "NASI",
-            "BMBL"
+            "BUMI",
+            "ENRG",
+            "DGNS",
+            "BBKP",
+            "ISAP"
         ],
         "RUMUS 4": [
-            "NASI",
-            "SPRE",
-            "BCAP",
-            "LABA",
-            "HDFA"
+            "MANG",
+            "BOLA",
+            "IDPR",
+            "GTRA",
+            "BINO"
         ],
         "RUMUS 5": [
             "BUMI",
-            "BRMS",
-            "DEWA",
-            "NETV",
-            "PSDN"
+            "ENRG",
+            "BBKP",
+            "ISAP",
+            "MANG"
         ],
         "RUMUS 6": [
-            "ALII",
             "MANG",
-            "KKGI",
-            "INTP",
-            "DKHH"
+            "DGNS",
+            "PWON",
+            "WMUU",
+            "HMSP"
         ],
         "RUMUS 7": [
-            "NETV",
-            "PSDN",
-            "BMBL",
-            "HDIT",
-            "BRMS"
+            "ENRG",
+            "DGNS",
+            "BBKP",
+            "ISAP",
+            "PEGE"
         ],
         "RUMUS 8": [
-            "PSDN",
-            "NASI",
-            "OLIV",
-            "SPRE",
-            "CEKA"
+            "DGNS",
+            "MANG",
+            "WIDI",
+            "PWON",
+            "BBSS"
         ],
         "RUMUS 9": [
-            "NETV",
-            "PSDN",
-            "BMBL",
-            "ALII",
-            "NASI"
+            "DGNS",
+            "BUMI",
+            "ENRG",
+            "BBKP",
+            "ISAP"
         ]
     },
     "keranjang_top3": {
         "RUMUS 1": [
-            "NETV",
-            "PSDN",
-            "BRMS"
+            "BUMI",
+            "ENRG",
+            "BBKP"
         ],
         "RUMUS 2": [
-            "NETV",
-            "PSDN",
-            "OLIV"
+            "ENRG",
+            "GGRM",
+            "AEGS"
         ],
         "RUMUS 3": [
-            "BMBL",
-            "NETV",
-            "PSDN"
+            "DGNS",
+            "ENRG",
+            "BUMI"
         ],
         "RUMUS 4": [
-            "NASI",
-            "SPRE",
-            "LABA"
+            "MANG",
+            "BOLA",
+            "IDPR"
         ],
         "RUMUS 5": [
-            "NETV",
-            "PSDN",
-            "BRMS"
+            "BUMI",
+            "ENRG",
+            "BBKP"
         ],
         "RUMUS 6": [
+            "DGNS",
             "MANG",
-            "ALII",
-            "INTP"
+            "PWON"
         ],
         "RUMUS 7": [
-            "BRMS",
-            "NETV",
-            "PSDN"
+            "DGNS",
+            "ENRG",
+            "BBKP"
         ],
         "RUMUS 8": [
-            "PSDN",
-            "NASI",
-            "OLIV"
+            "DGNS",
+            "MANG",
+            "WIDI"
         ],
         "RUMUS 9": [
-            "BMBL",
-            "NETV",
-            "PSDN"
+            "DGNS",
+            "ENRG",
+            "BUMI"
         ]
     }
 }

@@ -1,19 +1,4 @@
 {
-  "2026-10-19": [
-    "AALI",
-    "ARTA",
-    "ASGR",
-    "BATR",
-    "BIKE",
-    "BPFI",
-    "BSWD",
-    "CBPE",
-    "DAYA",
-    "OLIV",
-    "PTSP",
-    "TMPO",
-    "TRUK"
-  ],
   "2026-10-20": [
     "ADES",
     "ATIC",
@@ -579,5 +564,25 @@
     "SOSS",
     "SPRE",
     "YULE"
+  ],
+  "2026-11-30": [
+    "AEGS",
+    "BBKP",
+    "BBSS",
+    "BINO",
+    "BOLA",
+    "BUMI",
+    "DGNS",
+    "ENRG",
+    "GGRM",
+    "GTRA",
+    "HMSP",
+    "IDPR",
+    "ISAP",
+    "MANG",
+    "PEGE",
+    "PWON",
+    "WIDI",
+    "WMUU"
   ]
 }
