@@ -1,116 +1,116 @@
 {
-    "stempel_data": "2026-11-30 15:44:02",
+    "stempel_data": "2026-12-01 15:42:02",
     "versi": "v6.1",
     "keranjang": {
         "RUMUS 1": [
-            "BUMI",
-            "ENRG",
-            "BBKP",
-            "ISAP",
-            "MANG"
+            "FUTR",
+            "BRNA",
+            "BULL",
+            "SCMA",
+            "LEAD"
         ],
         "RUMUS 2": [
-            "ENRG",
-            "ISAP",
-            "AEGS",
+            "FUTR",
+            "RAJA",
+            "DOID",
             "WIDI",
-            "GGRM"
+            "GULA"
         ],
         "RUMUS 3": [
-            "BUMI",
-            "ENRG",
-            "DGNS",
-            "BBKP",
-            "ISAP"
+            "FUTR",
+            "BRNA",
+            "BULL",
+            "LEAD",
+            "BAPI"
         ],
         "RUMUS 4": [
-            "MANG",
-            "BOLA",
-            "IDPR",
-            "GTRA",
-            "BINO"
+            "CDIA",
+            "WGSH",
+            "IKAI",
+            "BBSS",
+            "KREN"
         ],
         "RUMUS 5": [
-            "BUMI",
-            "ENRG",
-            "BBKP",
-            "ISAP",
-            "MANG"
+            "DEWA",
+            "BULL",
+            "FUTR",
+            "SCMA",
+            "LEAD"
         ],
         "RUMUS 6": [
-            "MANG",
+            "OLIV",
+            "INDF",
             "DGNS",
-            "PWON",
-            "WMUU",
-            "HMSP"
+            "TMPO",
+            "ASBI"
         ],
         "RUMUS 7": [
-            "ENRG",
-            "DGNS",
-            "BBKP",
-            "ISAP",
-            "PEGE"
+            "FUTR",
+            "RAJA",
+            "MBMA",
+            "DOID",
+            "LEAD"
         ],
         "RUMUS 8": [
-            "DGNS",
-            "MANG",
+            "BBYB",
+            "RELF",
+            "GULA",
             "WIDI",
-            "PWON",
-            "BBSS"
+            "OLIV"
         ],
         "RUMUS 9": [
-            "DGNS",
-            "BUMI",
-            "ENRG",
-            "BBKP",
-            "ISAP"
+            "FUTR",
+            "BRNA",
+            "BULL",
+            "SCMA",
+            "LEAD"
         ]
     },
     "keranjang_top3": {
         "RUMUS 1": [
-            "BUMI",
-            "ENRG",
-            "BBKP"
+            "FUTR",
+            "BULL",
+            "SCMA"
         ],
         "RUMUS 2": [
-            "ENRG",
-            "GGRM",
-            "AEGS"
+            "FUTR",
+            "RAJA",
+            "DOID"
         ],
         "RUMUS 3": [
-            "DGNS",
-            "ENRG",
-            "BUMI"
+            "FUTR",
+            "BRNA",
+            "BULL"
         ],
         "RUMUS 4": [
-            "MANG",
-            "BOLA",
-            "IDPR"
+            "CDIA",
+            "WGSH",
+            "IKAI"
         ],
         "RUMUS 5": [
-            "BUMI",
-            "ENRG",
-            "BBKP"
+            "FUTR",
+            "BULL",
+            "SCMA"
         ],
         "RUMUS 6": [
-            "DGNS",
-            "MANG",
-            "PWON"
+            "INDF",
+            "OLIV",
+            "DGNS"
         ],
         "RUMUS 7": [
-            "DGNS",
-            "ENRG",
-            "BBKP"
+            "FUTR",
+            "LEAD",
+            "RAJA"
         ],
         "RUMUS 8": [
-            "DGNS",
-            "MANG",
-            "WIDI"
+            "WIDI",
+            "OLIV",
+            "BBYB"
         ],
         "RUMUS 9": [
-            "DGNS",
-            "ENRG",
-            "BUMI"
+            "FUTR",
+            "BULL",
+            "SCMA"
         ]
     }
 }
