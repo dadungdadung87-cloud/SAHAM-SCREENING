@@ -1,27 +1,4 @@
 {
-  "2026-10-21": [
-    "AKKU",
-    "AKPI",
-    "AKRA",
-    "ARII",
-    "AXIO",
-    "BRPT",
-    "BUKA",
-    "CARE",
-    "CMNT",
-    "CTRA",
-    "DKHH",
-    "GPRA",
-    "HMSP",
-    "INTP",
-    "PRDA",
-    "PWON",
-    "RSCH",
-    "SBMA",
-    "SRTG",
-    "STRK",
-    "TRUK"
-  ],
   "2026-10-22": [
     "AALI",
     "AXIO",
@@ -587,5 +564,28 @@
     "TMPO",
     "WGSH",
     "WIDI"
+  ],
+  "2026-12-02": [
+    "AMMS",
+    "ARTO",
+    "AYAM",
+    "BACH",
+    "BLES",
+    "BNBR",
+    "BNLI",
+    "DGNS",
+    "FUTR",
+    "IBOS",
+    "INPS",
+    "JELI",
+    "MANG",
+    "MEDC",
+    "PRDL",
+    "PSKT",
+    "RANS",
+    "RCCC",
+    "SSMS",
+    "UDNG",
+    "WGSH"
   ]
 }
