@@ -1,116 +1,116 @@
 {
-    "stempel_data": "2026-12-02 15:30:14",
+    "stempel_data": "2026-12-04 15:44:01",
     "versi": "v6.1",
     "keranjang": {
         "RUMUS 1": [
-            "BNBR",
-            "BACH",
-            "PRDL",
-            "JELI",
-            "MEDC"
+            "POLA",
+            "BLES",
+            "MKAP",
+            "SUPA",
+            "DEWI"
         ],
         "RUMUS 2": [
-            "PRDL",
-            "RANS",
-            "INPS",
-            "BNLI",
-            "RCCC"
+            "HAIS",
+            "RELI",
+            "NAYZ",
+            "",
+            ""
         ],
         "RUMUS 3": [
-            "BNBR",
-            "BACH",
-            "PRDL",
-            "JELI",
-            "DGNS"
+            "FUTR",
+            "POLA",
+            "LABA",
+            "FUJI",
+            "BLES"
         ],
         "RUMUS 4": [
-            "AMMS",
-            "UDNG",
-            "FUTR",
-            "IBOS",
-            "ARTO"
+            "FUJI",
+            "BAIK",
+            "PBRX",
+            "BREN",
+            "JGLE"
         ],
         "RUMUS 5": [
-            "BNBR",
-            "BACH",
-            "PRDL",
-            "JELI",
-            "MEDC"
+            "POLA",
+            "BLES",
+            "MKAP",
+            "SUPA",
+            "DEWI"
         ],
         "RUMUS 6": [
-            "INPS",
-            "DGNS",
-            "AYAM",
-            "MANG",
-            "PSKT"
+            "POLA",
+            "FUJI",
+            "MKAP",
+            "DEWI",
+            "VOKS"
         ],
         "RUMUS 7": [
-            "BNBR",
-            "BACH",
-            "PRDL",
-            "JELI",
-            "RANS"
+            "FUTR",
+            "POLA",
+            "LIVE",
+            "VOKS",
+            "PPRI"
         ],
         "RUMUS 8": [
-            "DGNS",
-            "SSMS",
+            "POLA",
+            "FUJI",
             "BLES",
-            "WGSH",
-            "INPS"
+            "MKAP",
+            "HAIS"
         ],
         "RUMUS 9": [
-            "BNBR",
-            "BACH",
-            "PRDL",
-            "JELI",
-            "MEDC"
+            "FUTR",
+            "POLA",
+            "LABA",
+            "FUJI",
+            "BLES"
         ]
     },
     "keranjang_top3": {
         "RUMUS 1": [
-            "BACH",
-            "PRDL",
-            "JELI"
+            "POLA",
+            "BLES",
+            "MKAP"
         ],
         "RUMUS 2": [
-            "PRDL",
-            "RANS",
-            "INPS"
+            "HAIS",
+            "RELI",
+            "NAYZ"
         ],
         "RUMUS 3": [
-            "BACH",
-            "PRDL",
-            "JELI"
+            "POLA",
+            "FUTR",
+            "BLES"
         ],
         "RUMUS 4": [
-            "AMMS",
-            "UDNG",
-            "IBOS"
+            "FUJI",
+            "BAIK",
+            "PBRX"
         ],
         "RUMUS 5": [
-            "BACH",
-            "PRDL",
-            "JELI"
+            "POLA",
+            "BLES",
+            "MKAP"
         ],
         "RUMUS 6": [
-            "INPS",
-            "DGNS",
-            "AYAM"
+            "POLA",
+            "MKAP",
+            "DEWI"
         ],
         "RUMUS 7": [
-            "BACH",
-            "PRDL",
-            "JELI"
+            "POLA",
+            "FUTR",
+            "VOKS"
         ],
         "RUMUS 8": [
-            "DGNS",
-            "SSMS",
-            "INPS"
+            "POLA",
+            "BLES",
+            "MKAP"
         ],
         "RUMUS 9": [
-            "BACH",
-            "PRDL",
-            "JELI"
+            "POLA",
+            "FUTR",
+            "BLES"
         ]
     }
 }
