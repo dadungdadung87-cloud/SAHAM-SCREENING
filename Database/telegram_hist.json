@@ -1,30 +1,4 @@
 {
-  "2026-10-23": [
-    "AALI",
-    "AGII",
-    "ANDI",
-    "ARGO",
-    "AXIO",
-    "AYLS",
-    "BATR",
-    "BUKA",
-    "CARE",
-    "CBPE",
-    "DKHH",
-    "FIRE",
-    "KAQI",
-    "MERK",
-    "MKNT",
-    "PSAT",
-    "PTSN",
-    "PTSP",
-    "RAJA",
-    "SHID",
-    "STRK",
-    "TOBA",
-    "TYRE",
-    "YULE"
-  ],
   "2026-10-26": [
     "ANDI",
     "BBMD",
@@ -587,5 +561,27 @@
     "RELI",
     "SUPA",
     "VOKS"
+  ],
+  "2026-12-07": [
+    "AEGS",
+    "ALDO",
+    "BAIK",
+    "BEKS",
+    "BSBK",
+    "CSRA",
+    "DMND",
+    "FUJI",
+    "HERO",
+    "HMSP",
+    "KBAG",
+    "KDTN",
+    "LABA",
+    "LOPI",
+    "MPRO",
+    "RMKO",
+    "SPRE",
+    "SUPA",
+    "SURE",
+    "ZONE"
   ]
 }
