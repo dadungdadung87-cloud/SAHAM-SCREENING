@@ -1,115 +1,116 @@
 {
-    "stempel_data": "2026-12-07 15:44:01",
+    "stempel_data": "2026-12-09 15:44:01",
     "versi": "v6.1",
     "keranjang": {
         "RUMUS 1": [
-            "AEGS",
-            "BAIK",
-            "SPRE",
-            "SUPA",
-            "BEKS"
+            "HMSP",
+            "SHID",
+            "POLA",
+            "VICO",
+            "MSIE"
         ],
         "RUMUS 2": [
+            "BUDI",
+            "ARTA",
+            "INDR",
             "MPRO",
-            "ZONE",
-            "",
-            "",
-            ""
+            "BIKE"
         ],
         "RUMUS 3": [
-            "LABA",
-            "SPRE",
-            "BSBK",
-            "AEGS",
-            "BAIK"
+            "SHID",
+            "PART",
+            "STRK",
+            "NASI",
+            "POLA"
         ],
         "RUMUS 4": [
-            "HERO",
-            "DMND",
-            "KBAG",
-            "ALDO",
-            "SURE"
-        ],
-        "RUMUS 5": [
-            "AEGS",
-            "BAIK",
-            "BEKS",
+            "SHID",
             "SUPA",
-            "LOPI"
-        ],
-        "RUMUS 6": [
-            "HMSP",
-            "FUJI",
-            "CSRA",
-            "HERO",
+            "LPCK",
+            "KEEN",
             "ALDO"
         ],
+        "RUMUS 5": [
+            "HMSP",
+            "POLA",
+            "VICO",
+            "BPTR",
+            "BUDI"
+        ],
+        "RUMUS 6": [
+            "NASI",
+            "POLA",
+            "HMSP",
+            "RELF",
+            "HERO"
+        ],
         "RUMUS 7": [
-            "LABA",
-            "RMKO",
-            "SPRE",
-            "AEGS",
-            "BAIK"
+            "POLA",
+            "VICO",
+            "MSIE",
+            "BEKS",
+            "PPRO"
         ],
         "RUMUS 8": [
-            "AEGS",
-            "SPRE",
-            "SUPA",
-            "KDTN",
-            "HMSP"
+            "BEKS",
+            "POLA",
+            "HMSP",
+            "MSIE",
+            "SUPA"
         ],
         "RUMUS 9": [
-            "LABA",
-            "AEGS",
-            "BSBK",
-            "BAIK",
-            "SPRE"
+            "HMSP",
+            "PART",
+            "STRK",
+            "NASI",
+            "POLA"
         ]
     },
     "keranjang_top3": {
         "RUMUS 1": [
-            "SPRE",
-            "BAIK",
-            "AEGS"
+            "HMSP",
+            "POLA",
+            "SHID"
         ],
         "RUMUS 2": [
-            "MPRO",
-            "ZONE"
+            "BUDI",
+            "ARTA",
+            "INDR"
         ],
         "RUMUS 3": [
-            "SPRE",
-            "AEGS",
-            "LABA"
+            "SHID",
+            "POLA",
+            "STRK"
         ],
         "RUMUS 4": [
-            "HERO",
-            "DMND",
-            "KBAG"
+            "SHID",
+            "SUPA",
+            "KEEN"
         ],
         "RUMUS 5": [
-            "AEGS",
-            "BAIK",
-            "SUPA"
+            "HMSP",
+            "POLA",
+            "VICO"
         ],
         "RUMUS 6": [
-            "HERO",
             "HMSP",
-            "FUJI"
+            "POLA",
+            "NASI"
         ],
         "RUMUS 7": [
-            "SPRE",
-            "RMKO",
-            "LABA"
+            "POLA",
+            "VICO",
+            "MSIE"
         ],
         "RUMUS 8": [
-            "SPRE",
-            "AEGS",
-            "SUPA"
+            "HMSP",
+            "POLA",
+            "MSIE"
         ],
         "RUMUS 9": [
-            "SPRE",
-            "AEGS",
-            "LABA"
+            "HMSP",
+            "PART",
+            "POLA"
         ]
     }
 }
