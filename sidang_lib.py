@@ -6,8 +6,9 @@
 import os, json, re, time
 import pandas as pd
 
-VERSI_SIDANG = "v6.1"
+VERSI_SIDANG = "v6.2"
 DIR_DB = "Database"
+MAX_CHANGE_BSJP = 15.0  # Gate anti-pucuk BSJP: histori >=15% WR hanya 8.5% (-43.9 jt)
 
 def _wb_now():
     from datetime import datetime, timedelta, timezone
@@ -420,9 +421,13 @@ def jalankan_sidang(daftar_rumus, df_data, api_key, log=print, mode_tulis=True):
         if n == 0:
             return i, [], n, []
         df_seleksi = df_data[df_data['Ticker'].isin(df_target['Ticker'].tolist())].copy()
+        df_seleksi['_chg_num'] = pd.to_numeric(df_seleksi.get('Change (%)', 0), errors='coerce').fillna(0)
+        df_seleksi = df_seleksi[df_seleksi['_chg_num'] < MAX_CHANGE_BSJP].copy()
+        if df_seleksi.empty:
+            return i, [], 0, []
         df_seleksi['Score_Num'] = pd.to_numeric(df_seleksi['Total Score'], errors='coerce').fillna(0)
         df_sorted = df_seleksi.sort_values(by=['Score_Num', 'Volume', 'Change (%)'], ascending=[False, False, False])
-        if n <= 5:
+        if len(df_sorted) <= 5:
             tickers = df_sorted['Ticker'].tolist()[:5]
         else:
             top15 = df_sorted.head(15)
@@ -443,7 +448,8 @@ def jalankan_sidang(daftar_rumus, df_data, api_key, log=print, mode_tulis=True):
                 continue
             harga = float(row.iloc[0]['Harga (Rp)'])
             baris.append({"Ticker": t, "Target_TP": int(round(harga * 1.05)),
-                          "Target_CL": int(round(harga * 0.97)), "Stempel": stempel_beli})
+                          "Target_CL": int(round(harga * 0.97)),
+                          "Harga_Sinyal": harga, "Stempel": stempel_beli})
         if baris:
             if mode_tulis:
                 fs = os.path.join(DIR_DB, f"sinyal_ai_rumus_{i}.csv")

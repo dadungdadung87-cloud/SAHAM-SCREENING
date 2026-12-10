@@ -523,10 +523,14 @@ def jalankan_sidang_autopilot(daftar_rumus, df_data, api_key, progress_bar=None,
             n_kandidat = len(df_target)
             saham_valid = df_target['Ticker'].tolist()
             df_seleksi = df_data[df_data['Ticker'].isin(saham_valid)].copy()
+            df_seleksi['_chg_num'] = pd.to_numeric(df_seleksi.get('Change (%)', 0), errors='coerce').fillna(0)
+            df_seleksi = df_seleksi[df_seleksi['_chg_num'] < 15.0].copy()
+            if df_seleksi.empty:
+                return i, 0, ["", "", "", "", ""], None
             df_seleksi['Score_Num'] = pd.to_numeric(df_seleksi['Total Score'], errors='coerce').fillna(0)
             df_sorted = df_seleksi.sort_values(by=['Score_Num', 'Volume', 'Change (%)'], ascending=[False, False, False])
 
-            if n_kandidat <= 5:
+            if len(df_sorted) <= 5:
                 tickers_ai = df_sorted['Ticker'].tolist()[:5]
             else:
                 top_15 = df_sorted.head(15)
@@ -583,6 +587,7 @@ def jalankan_sidang_autopilot(daftar_rumus, df_data, api_key, progress_bar=None,
                     "Ticker": t,
                     "Target_TP": int(round(harga * 1.05)),
                     "Target_CL": int(round(harga * 0.97)),
+                    "Harga_Sinyal": harga,
                 })
             if baris_sinyal:
                 pd.DataFrame(baris_sinyal).to_csv(f"Database/sinyal_ai_rumus_{i}.csv", index=False)
@@ -1877,8 +1882,8 @@ if not df_hasil.empty:
 # =====================================================================
 # >>> PART 12 : TAB 3 - ASISTEN AI SPESIAL (RUMUS v6.1 + RADAR LIVE + TELEGRAM SNAPSHOT) <<<
 # =====================================================================
-    VERSI_SIDANG = "v6.1"
-    MAX_CHANGE_BELI = 20.0  # saringan keras BSJP (sinkron dengan sidang_lib.py)
+    VERSI_SIDANG = "v6.2"
+    MAX_CHANGE_BELI = 15.0  # saringan keras BSJP (sinkron dengan sidang_lib.py & bot_simulator.py)
     FILE_CACHE_AUTOPILOT = "Database/cache_autopilot.json"
 
     # S1 — Helper simpan snapshot sidang ke R2 (dipakai Radar Live + bot Telegram)

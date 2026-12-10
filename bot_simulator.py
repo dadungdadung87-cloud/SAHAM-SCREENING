@@ -12,8 +12,69 @@ import subprocess
 MODAL_AWAL = 100000000.0  # Rp 100 Juta per Rumus
 FEE_BELI = 0.0015         # 0.15%
 FEE_JUAL = 0.0025         # 0.25%
+MAX_CHANGE_BSJP = 15.0    # Gate anti-pucuk BSJP: histori >=15% WR hanya 8.5% (-43.9 jt)
 FILE_MARKET = "Database/hasil_screener.csv"
-DIR_DB = "Database"       
+DIR_DB = "Database"
+
+def hitung_skala_breadth(df_market):
+    """Rem alokasi modal saat breadth pasar bearish (histori: breadth < 0.50 rawan CL massal)."""
+    try:
+        chg = pd.to_numeric(df_market.get("Change (%)"), errors="coerce").dropna()
+        naik = int((chg > 0).sum())
+        turun = int((chg < 0).sum())
+        breadth = (naik / turun) if turun > 0 else 1.0
+    except Exception:
+        return 1.0, 1.0, "Normal"
+    if breadth < 0.30:
+        return 0.25, breadth, f"Sangat Bearish ({naik}↑/{turun}↓, breadth {breadth:.2f} → alokasi 25%)"
+    if breadth < 0.50:
+        return 0.50, breadth, f"Bearish ({naik}↑/{turun}↓, breadth {breadth:.2f} → alokasi 50%)"
+    return 1.0, breadth, f"Normal/Bullish ({naik}↑/{turun}↓, breadth {breadth:.2f} → alokasi 100%)"
+
+def validasi_sinyal_beli(df_sinyal, df_market, saham_dimiliki, label_arena, log=print):
+    """Saring sinyal BSJP: anti-duplikat, gate anti-pucuk (<15%), guard pisau jatuh H+0,
+    dan hitung Target_TP (+5%) / Target_CL (-3%) dari harga_beli aktual."""
+    sinyal_valid = []
+    for _, sinyal in df_sinyal.iterrows():
+        ticker = str(sinyal['Ticker']).strip()
+        if ticker in saham_dimiliki:
+            log(f"   ↳ {ticker}: sudah dimiliki, lewati.")
+            continue
+        try:
+            row_m = df_market[df_market['Ticker'] == ticker].iloc[0]
+            harga_beli = float(row_m['Harga (Rp)'])
+        except Exception:
+            log(f"   ↳ {ticker}: TIDAK ADA di data market (suspend/delisting) — lewati.")
+            continue
+        if pd.isna(harga_beli) or harga_beli <= 0:
+            log(f"   ↳ {ticker}: harga tidak valid (0) — lewati.")
+            continue
+        try:
+            change_beli = float(row_m['Change (%)'])
+            if change_beli >= MAX_CHANGE_BSJP:
+                log(f"⛔ [{label_arena}] GATE ANTI-PUCUK: {ticker} sudah naik {change_beli:+.1f}% "
+                    f"(batas <{MAX_CHANGE_BSJP:.0f}%) — DITOLAK.")
+                continue
+        except Exception:
+            change_beli = 0.0
+        # Guard H+0: tolak jika harga eksekusi sudah turun >= 1.5% dari harga snapshot sidang
+        try:
+            if 'Harga_Sinyal' in sinyal and pd.notna(sinyal['Harga_Sinyal']) and float(sinyal['Harga_Sinyal']) > 0:
+                harga_sinyal = float(sinyal['Harga_Sinyal'])
+            elif pd.notna(sinyal.get('Target_CL')) and float(sinyal['Target_CL']) > 0:
+                harga_sinyal = float(sinyal['Target_CL']) / 0.97
+            else:
+                harga_sinyal = 0.0
+            if harga_sinyal > 0 and ((harga_beli / harga_sinyal - 1.0) * 100.0) <= -1.5:
+                log(f"🛡️ [{label_arena}] GUARD H+0: {ticker} turun {(harga_beli / harga_sinyal - 1.0) * 100:.1f}% "
+                    f"dari harga sidang ({harga_sinyal:,.0f} → {harga_beli:,.0f}) — DITOLAK.")
+                continue
+        except Exception:
+            pass
+        tp_aktual = int(round(harga_beli * 1.05))
+        cl_aktual = int(round(harga_beli * 0.97))
+        sinyal_valid.append((ticker, harga_beli, tp_aktual, cl_aktual, change_beli))
+    return sinyal_valid
 
 # ==========================================
 # 🧊 HELPER SAHAM SUSPEND
@@ -235,8 +296,9 @@ def shadow_saldo(df_porto, df_history):
 
 def jalankan_shadow_top3(now, df_market, is_square_off_time, liquidate, boleh_beli=True, log=print):
     """Evaluasi jual (TP/CL + square-off) lalu beli dari sinyal_top3_rumus_N.csv.
-    Uang virtual; mekanika identik bot riil (lot, fee)."""
+    Uang virtual; mekanika identik bot riil (lot, fee, gate 15%, rem breadth)."""
     tanggal_hari_ini = now.strftime('%Y-%m-%d')
+    skala_modal, _, _ = hitung_skala_breadth(df_market)
     for i in range(1, 10):
         file_porto, file_hist = inisialisasi_shadow(i)
         try:
@@ -309,32 +371,11 @@ def jalankan_shadow_top3(now, df_market, is_square_off_time, liquidate, boleh_be
             if df_sinyal3 is not None:
                 saldo = shadow_saldo(df_porto, df_history)
                 dimiliki = df_porto['Ticker'].tolist() if not df_porto.empty else []
-                sinyal_valid = []
-                for _, s in df_sinyal3.iterrows():
-                    t = str(s['Ticker']).strip()
-                    if t in dimiliki:
-                        continue
-                    try:
-                        hp = float(df_market[df_market['Ticker'] == t]['Harga (Rp)'].values[0])
-                    except Exception:
-                        continue
-                    if hp <= 0:
-                        continue
-                    # GATE BANTINGAN: tolak saham yang sudah naik ekstrem (anti beli di pucuk)
-                    try:
-                        chg_t = float(df_market[df_market['Ticker'] == t]['Change (%)'].values[0])
-                        batas_gate = 33.0 if hp <= 200 else 23.0
-                        if chg_t >= batas_gate:
-                            print(f"⛔ [SHADOW R{i}] GATE BANTINGAN: {t} +{chg_t:.1f}% "
-                                  f"(batas {batas_gate:.0f}%) — DITOLAK.")
-                            continue
-                    except Exception:
-                        pass
-                    sinyal_valid.append((t, hp, s))
+                sinyal_valid = validasi_sinyal_beli(df_sinyal3, df_market, dimiliki, f"SHADOW R{i}", log=log)
                 N = len(sinyal_valid)
                 if N > 0:
-                    alokasi = saldo / N
-                    for t, hp, s in sinyal_valid:
+                    alokasi = (saldo * skala_modal) / N
+                    for t, hp, tp_a, cl_a, _chg in sinyal_valid:
                         harga_1lot_fee = (hp * 100) * (1 + FEE_BELI)
                         lot = min(int(alokasi // harga_1lot_fee), int(saldo // harga_1lot_fee))
                         if lot < 1:
@@ -343,7 +384,7 @@ def jalankan_shadow_top3(now, df_market, is_square_off_time, liquidate, boleh_be
                         df_porto = pd.concat([df_porto, pd.DataFrame([{
                             'Tanggal_Beli': now.strftime("%Y-%m-%d %H:%M"), 'Ticker': t, 'Harga_Beli': hp,
                             'Lot': lot, 'Total_Modal': modal_keluar,
-                            'Target_TP': s['Target_TP'], 'Target_CL': s['Target_CL'], 'Stempel': tanggal_hari_ini}])], ignore_index=True)
+                            'Target_TP': tp_a, 'Target_CL': cl_a, 'Stempel': tanggal_hari_ini}])], ignore_index=True)
                         saldo -= modal_keluar
                         log(f"🥇 [SHADOW R{i}] BELI: {t} @ Rp {hp:,.0f} | {lot} Lot (virtual)")
                     os.remove(file_sinyal3)
@@ -468,6 +509,10 @@ def jalankan_bot():
             print("🔒 MODE JUAL-ONLY: evaluasi jual saja (TP/CL/square-off), TIDAK ada pembelian.")
         else:
             print("🛒 MODE BELI-ONLY: eksekusi sinyal saja, TIDAK ada penjualan.")
+
+    skala_modal, _, ket_breadth = hitung_skala_breadth(df_market)
+    if (mode == "manual" or mode == "jadwal") and not tp_sl_only and beli_only is not False and mode_beli_aktif and not liquidate:
+        print(f"🧭 Rejim Pasar BSJP: {ket_breadth}")
 
     # MENYAPU RUMUS 1 SAMPAI 9
     for i in range(1, 10):
@@ -688,43 +733,15 @@ def jalankan_bot():
                     df_sinyal = df_sinyal[df_sinyal['Stempel'] == tgl_hari_ini]
                     if df_sinyal.empty:
                         print(f"⏭️ [RUMUS {i}] Tidak ada sinyal jadwal hari ini — pembelian dilewati (hasil jual FASE A tetap disimpan).")
-                # --- FASE B v5.1: alokasi beli dinamis (saldo / N sinyal valid) ---
-                # Pass 1: kumpulkan sinyal valid (belum dimiliki, ada di market, harga > 0)
-                sinyal_valid = []
-                for _, sinyal in df_sinyal.iterrows():
-                    ticker = str(sinyal['Ticker']).strip()
-                    if ticker in saham_dimiliki:
-                        print(f"   ↳ {ticker}: sudah dimiliki, lewati.")
-                        continue
-                    try:
-                        harga_beli = float(df_market[df_market['Ticker'] == ticker]['Harga (Rp)'].values[0])
-                    except Exception:
-                        print(f"   ↳ {ticker}: TIDAK ADA di data market (suspend/delisting) — lewati.")
-                        continue
-                    if harga_beli <= 0:
-                        print(f"   ↳ {ticker}: harga tidak valid (0) — lewati.")
-                        continue
-                    try:
-                        change_beli = float(df_market[df_market['Ticker'] == ticker]['Change (%)'].values[0])
-                        try:
-                            _hrg_gate = float(df_market[df_market['Ticker'] == ticker]['Harga (Rp)'].values[0])
-                        except Exception:
-                            _hrg_gate = harga_beli
-                        batas_gate = 33.0 if _hrg_gate <= 200 else 23.0
-                        if change_beli >= batas_gate:
-                            print(f"⛔ [RUMUS {i}] GATE BANTINGAN: {ticker} sudah naik {change_beli:+.1f}% "
-                                  f"(batas {batas_gate:.0f}% utk harga {_hrg_gate:.0f}) — DITOLAK (anti beli di pucuk).")
-                            continue
-                    except Exception:
-                        change_beli = 0.0
-                    sinyal_valid.append((ticker, harga_beli, sinyal, change_beli))
-                # Pass 2: alokasi dinamis saldo / N, dengan pagar saldo tersisa
+                # Pass 1: kumpulkan sinyal valid (gate <15%, guard H+0, TP/CL aktual)
+                sinyal_valid = validasi_sinyal_beli(df_sinyal, df_market, saham_dimiliki, f"RUMUS {i}")
+                # Pass 2: alokasi dinamis (saldo * skala_breadth) / N, dengan pagar saldo tersisa
                 N = len(sinyal_valid)
                 if N == 0:
                     print(f"⚠️ [RUMUS {i}] TIDAK ada pembelian — kertas belanja DIPERTAHANKAN.")
                 else:
-                    alokasi_rencana = saldo_sekarang / N
-                    for ticker, harga_beli, sinyal, change_beli in sinyal_valid:
+                    alokasi_rencana = (saldo_sekarang * skala_modal) / N
+                    for ticker, harga_beli, tp_aktual, cl_aktual, change_beli in sinyal_valid:
                         harga_1_lot_plus_fee = (harga_beli * 100) * (1 + FEE_BELI)
                         lot = int(alokasi_rencana // harga_1_lot_plus_fee)
                         lot = min(lot, int(saldo_sekarang // harga_1_lot_plus_fee))
@@ -738,16 +755,14 @@ def jalankan_bot():
                             'Harga_Beli': harga_beli,
                             'Lot': lot,
                             'Total_Modal': total_modal_dikeluarkan,
-                            'Target_TP': sinyal['Target_TP'],
-                            'Target_CL': sinyal['Target_CL'],
+                            'Target_TP': tp_aktual,
+                            'Target_CL': cl_aktual,
                             'Mode_Beli': 'JADWAL' if mode == 'jadwal' else 'MANUAL',
                             'Change_Beli': change_beli
                         }])], ignore_index=True)
                         saldo_sekarang -= total_modal_dikeluarkan
                         jumlah_beli += 1
                         print(f"🛒 [RUMUS {i}] BELI: {ticker} @ Rp {harga_beli} | {lot} Lot (alokasi Rp {alokasi_rencana:,.0f}/sinyal)")
-                        if change_beli >= 20:
-                            print(f"🚀 [RUMUS {i}] BELI-SAAT-ARA: {ticker} change {change_beli:+.1f}% — simulasi beli di harga ARA")
                 if jumlah_beli > 0:
                     os.remove(file_sinyal)
                     print(f"🔥 [RUMUS {i}] Kertas belanja dibakar ({jumlah_beli} saham dibeli).")

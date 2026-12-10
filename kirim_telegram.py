@@ -131,14 +131,14 @@ def utama():
             B.append(f"• R{i}: {teks}")
         B.append("")
 
-    # 5) Consensus ≥3 rumus
+    # 5) Consensus ≥2 rumus (histori: WR 45.8%, +Rp 38.5 jt)
     cnt = Counter(semua)
-    kons = [(t, c) for t, c in cnt.items() if c >= 3]
+    kons = [(t, c) for t, c in cnt.items() if c >= 2]
     if kons:
-        B.append("⭐ <b>KONSISTEN (≥3 rumus):</b>")
-        for t, c in sorted(kons, key=lambda x: -x[1])[:6]:
+        B.append("⭐ <b>KONSISTEN (≥2 rumus):</b>")
+        for t, c in sorted(kons, key=lambda x: -x[1])[:8]:
             dimana = [i for i in range(1, 10) if t in (keranjang.get(f"RUMUS {i}") or [])]
-            B.append(f"• <code>{t}</code> (R{', R'.join(map(str, dimana))})")
+            B.append(f"• <code>{t}</code> ({c}R: R{', R'.join(map(str, dimana))})")
         B.append("")
 
     # 6) Repeat offender vs sidang sebelumnya
