@@ -80,6 +80,9 @@ if [ "$JAM_SEKARANG" -ge "1545" ] && [ "$JAM_SEKARANG" -le "1549" ]; then
     else
         echo "⏭️ Sesi beli 15:45 sudah jalan hari ini, dilewati."
     fi
+elif [ "$JAM_SEKARANG" -ge "1500" ]; then
+    echo "🧹 Auto Square-Off (≥15:00) & TP/SL: memeriksa posisi lama & target TP/CL..."
+    ./.venv/bin/python bot_simulator.py
 else
     echo "🎯 Auto TP/SL: memeriksa posisi yang menyentuh Target_TP/Target_CL..."
     ./.venv/bin/python bot_simulator.py --tp-sl-only

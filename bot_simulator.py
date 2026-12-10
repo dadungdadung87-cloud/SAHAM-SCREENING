@@ -144,15 +144,16 @@ def sinkron_sinyal_dari_r2():
         
         terhapus = 0
         for i in range(1, 10):
-            f_sinyal = os.path.join(DIR_DB, f"sinyal_ai_rumus_{i}.csv")
-            kunci = f"Database/sinyal_ai_rumus_{i}.csv"
-            if os.path.exists(f_sinyal) and kunci not in kunci_r2:
-                try:
-                    os.remove(f_sinyal)
-                    terhapus += 1
-                    print(f"🗑️ Sinyal Rumus {i} lokal dibuang (tidak ada di R2 — disapu via web).")
-                except Exception:
-                    pass
+            for pref in ("sinyal_ai_rumus_", "sinyal_top3_rumus_"):
+                f_sinyal = os.path.join(DIR_DB, f"{pref}{i}.csv")
+                kunci = f"Database/{pref}{i}.csv"
+                if os.path.exists(f_sinyal) and kunci not in kunci_r2:
+                    try:
+                        os.remove(f_sinyal)
+                        terhapus += 1
+                        print(f"🗑️ {pref}{i}.csv lokal dibuang (tidak ada di R2 — disapu via web).")
+                    except Exception:
+                        pass
         if terhapus == 0:
             print("✅ Sinyal lokal & R2 selaras.")
         return True
@@ -666,7 +667,7 @@ def jalankan_bot():
 
         df_porto = pd.DataFrame(porto_baru)
         if df_porto.empty:
-            df_porto = pd.DataFrame(columns=['Tanggal_Beli', 'Ticker', 'Harga_Beli', 'Lot', 'Total_Modal', 'Target_TP', 'Target_CL'])
+            df_porto = pd.DataFrame(columns=['Tanggal_Beli', 'Ticker', 'Harga_Beli', 'Lot', 'Total_Modal', 'Target_TP', 'Target_CL', 'Mode_Beli', 'Change_Beli'])
         
         if history_baru:
             df_history = pd.concat([df_history, pd.DataFrame(history_baru)], ignore_index=True)

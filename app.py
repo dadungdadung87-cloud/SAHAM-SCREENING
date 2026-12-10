@@ -213,14 +213,9 @@ def analisa_forensik_ai(data_saham_dict, master_filters_keys):
 
 def ai_penyisihan_turnamen(data_grup_dict, api_key):
     saham_grup_ini = list(data_grup_dict.keys())
-    daftar_model_estafet = [
-        'gemini-3.7-flash', 
-        'gemini-3.6-flash',
-        'gemini-3.5-flash',
+    daftar_model_estafet = radar_model_gemini_cepat(api_key) or [
         'gemini-flash-latest',
-        'gemini-3.5-flash-lite',
-        'gemini-3.1-flash-lite',
-        'gemini-flash-lite-latest'
+        'gemini-flash-lite-latest',
     ]
     genai.configure(api_key=api_key)
     payload_text = ""
@@ -265,14 +260,9 @@ def ai_penyisihan_turnamen(data_grup_dict, api_key):
 
 def ai_grand_final_top5(data_saham_dict, api_key):
     import json
-    daftar_model_estafet = [
-        'gemini-3.7-flash', 
-        'gemini-3.6-flash',
-        'gemini-3.5-flash',
+    daftar_model_estafet = radar_model_gemini_cepat(api_key) or [
         'gemini-flash-latest',
-        'gemini-3.5-flash-lite',
-        'gemini-3.1-flash-lite',
-        'gemini-flash-lite-latest'
+        'gemini-flash-lite-latest',
     ]
     genai.configure(api_key=api_key)
     
@@ -342,7 +332,7 @@ def panggil_ai_teks(prompt):
         GK = st.secrets.get("GEMINI_API_KEY", os.environ.get("GEMINI_API_KEY"))
         if GK:
             genai.configure(api_key=GK)
-            for mn in ["gemini-1.5-flash-latest", "gemini-1.5-flash", "gemini-1.0-pro"]:
+            for mn in (radar_model_gemini_cepat(GK) or ["gemini-flash-latest", "gemini-flash-lite-latest"]):
                 try:
                     r = genai.GenerativeModel(mn).generate_content(prompt)
                     if r.text: return r.text, f"Gemini ({mn})"
@@ -1129,13 +1119,13 @@ MASTER_FILTERS = WEB_CONFIG["MASTER_FILTERS"]
 # =====================================================================
 def muat_preset():
     preset_bawaan = {
-        "🌙 BSJP (Beli Sore 15:40)": {k: "Semua" for k in MASTER_FILTERS},
+        "🌙 BSJP (Beli Sore 15:45)": {k: "Semua" for k in MASTER_FILTERS},
         "⚡ HAKA Sesi Pagi (Open=Low)": {k: "Semua" for k in MASTER_FILTERS},
         "🚀 Gorengan Aktif (High Risk)": {k: "Semua" for k in MASTER_FILTERS},
         "🎣 Pantulan Reversal Emas": {k: "Semua" for k in MASTER_FILTERS},
         "🔥 Bluechip Terakumulasi": {k: "Semua" for k in MASTER_FILTERS}
     }
-    preset_bawaan["🌙 BSJP (Beli Sore 15:40)"].update({"Tekanan Bandar": "Dominan Beli (Hajar Kanan)", "Karakter Gorengan": "Solid (Jarang Dibanting)", "Status Bandar": "Akumulasi Kuat", "MA Signal": "Uptrend", "Rekomendasi": "BELI"})
+    preset_bawaan["🌙 BSJP (Beli Sore 15:45)"].update({"Tekanan Bandar": "Dominan Beli (Hajar Kanan)", "Karakter Gorengan": "Solid (Jarang Dibanting)", "Status Bandar": "Akumulasi Kuat", "MA Signal": "Uptrend", "Rekomendasi": "BELI"})
     preset_bawaan["⚡ HAKA Sesi Pagi (Open=Low)"].update({"Status Open": "Open = Low (Bullish Kuat)", "Risk/Reward Ratio": "Sangat Menarik (> 1:3)"})
     preset_bawaan["🚀 Gorengan Aktif (High Risk)"].update({"Kategori": "Small Cap (Lapis 3)", "RVOL (Anomali Vol)": "Ledakan Ekstrem (> 300%)", "Posisi VWAP": "Di Atas VWAP (Kuat)"})
     preset_bawaan["🎣 Pantulan Reversal Emas"].update({"Sinyal Cuci Barang": "Jarum Bawah (Sinyal Pantulan Kuat)", "Kekuatan A/D": "Akumulasi Pro (Smart Money)"})
@@ -1377,7 +1367,7 @@ PRESET_UI_TAMPIL = False
 
 if PRESET_UI_TAMPIL:
     st.sidebar.title("⚙️ Preset Filter Cepat")
-    st.sidebar.info("Gunakan **'BSJP (Beli Sore 15:40)'** untuk mencari saham yang mantap dibeli sebelum penutupan bursa! (Auto SELL semua sisa posisi jam 15:00)")
+    st.sidebar.info("Gunakan **'BSJP (Beli Sore 15:45)'** untuk mencari saham yang mantap dibeli sebelum penutupan bursa! (Auto SELL semua sisa posisi jam 15:00)")
 
     opsi_preset = ["Matikan Preset (Manual)"] + list(daftar_preset_aktif.keys())
     idx_default = opsi_preset.index(st.session_state.preset_selector) if st.session_state.preset_selector in opsi_preset else 0
@@ -1892,11 +1882,18 @@ if not df_hasil.empty:
     FILE_CACHE_AUTOPILOT = "Database/cache_autopilot.json"
 
     # S1 — Helper simpan snapshot sidang ke R2 (dipakai Radar Live + bot Telegram)
-    def simpan_snapshot_radar(keranjang, stempel_data):
+    def simpan_snapshot_radar(keranjang, stempel_data, keranjang_top3=None):
         try:
-            snap = {"stempel_data": stempel_data, "versi": VERSI_SIDANG, "keranjang": keranjang,
-                    "waktu": datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")}
             path = os.path.join("Database", "radar_snapshot.json")
+            if keranjang_top3 is None and os.path.exists(path):
+                try:
+                    keranjang_top3 = json.load(open(path)).get("keranjang_top3")
+                except Exception:
+                    keranjang_top3 = None
+            snap = {"stempel_data": stempel_data, "versi": VERSI_SIDANG, "keranjang": keranjang,
+                    "waktu": (datetime.utcnow() + timedelta(hours=7)).strftime("%Y-%m-%d %H:%M:%S")}
+            if keranjang_top3 is not None:
+                snap["keranjang_top3"] = keranjang_top3
             with open(path, "w") as f: json.dump(snap, f)
             import r2_client
             r2_client.upload_arsip(path, "Database/radar_snapshot.json")
@@ -2427,7 +2424,7 @@ Berikan opini singkat (maks 150 kata) dalam Bahasa Indonesia: rumus mana yang pa
         st.markdown("## 🤖 Monitor Bot Simulator")
         
         # >>> MODE CAMPURAN TERKONTROL: TP/SL otomatis, pembelian dan jual sore manual.
-        st.info("🎯 **Mode terkontrol:** posisi otomatis dijual jika menyentuh Target_TP/Target_CL, dan sisa posisi di-square-off otomatis jam **15:00**. Beli otomatis jam **15:40** (daftar belanja AI + Telegram). 🛒 BELI & 💸 JUAL tersedia untuk aksi manual di luar jadwal.")
+        st.info("🎯 **Mode terkontrol:** posisi otomatis dijual jika menyentuh Target_TP/Target_CL, dan sisa posisi di-square-off otomatis mulai jam **15:00**. Beli otomatis jam **15:45** (daftar belanja AI + Telegram). 🛒 BELI & 💸 JUAL tersedia untuk aksi manual di luar jadwal.")
         col_beli, col_jual = st.columns(2)
         with col_beli:
             if st.button("🛒 EKSEKUSI BELI Semua Sinyal!", type="primary", use_container_width=True,
@@ -2545,14 +2542,15 @@ Berikan opini singkat (maks 150 kata) dalam Bahasa Indonesia: rumus mana yang pa
                 if st.button("✅ YA, SAPU BERSIH SEMUA", type="primary", key="sapu_ya"):
                     terhapus = 0
                     for i in range(1, 10):
-                        f_local = f"Database/sinyal_ai_rumus_{i}.csv"
-                        if os.path.exists(f_local):
+                        for pref in ("sinyal_ai_rumus_", "sinyal_top3_rumus_"):
+                            f_local = f"Database/{pref}{i}.csv"
+                            if os.path.exists(f_local):
+                                try:
+                                    os.remove(f_local); terhapus += 1
+                                except Exception: pass
                             try:
-                                os.remove(f_local); terhapus += 1
+                                r2_client.hapus_objek(f"Database/{pref}{i}.csv")
                             except Exception: pass
-                        try:
-                            r2_client.hapus_objek(f"Database/sinyal_ai_rumus_{i}.csv")
-                        except Exception: pass
                     st.session_state["konfirmasi_sapu_sinyal"] = False
                     st.success(f"🧹 Selesai: {terhapus} file lokal dibuang + seluruh objek sinyal di R2 dihapus. Daftar belanja kini kosong.")
                     st.cache_data.clear()
@@ -2736,7 +2734,7 @@ Berikan opini singkat (maks 150 kata) dalam Bahasa Indonesia: rumus mana yang pa
             if not df_shadow_porto.empty:
                 st.dataframe(df_shadow_porto, use_container_width=True, hide_index=True)
             else:
-                st.info("📦 Belum ada posisi shadow. Beli virtual pertama terjadi jam 15:40 setelah sidang AI.")
+                st.info("📦 Belum ada posisi shadow. Beli virtual pertama terjadi jam 15:45 setelah sidang AI.")
         with sub_s2:
             if not df_shadow_hist.empty:
                 df_sh = df_shadow_hist.sort_values(by='Tanggal_Jual', ascending=False).reset_index(drop=True) if 'Tanggal_Jual' in df_shadow_hist.columns else df_shadow_hist
@@ -3082,7 +3080,7 @@ Berikan opini singkat (maks 150 kata) dalam Bahasa Indonesia: rumus mana yang pa
                 GK = st.secrets.get("GEMINI_API_KEY", os.environ.get("GEMINI_API_KEY"))
                 if GK:
                     genai.configure(api_key=GK)
-                    for model_nama in ["gemini-1.5-flash-latest", "gemini-1.5-flash", "gemini-1.0-pro"]:
+                    for model_nama in (radar_model_gemini_cepat(GK) or ["gemini-flash-latest", "gemini-flash-lite-latest"]):
                         try:
                             r = genai.GenerativeModel(model_nama).generate_content(prompt)
                             if r.text: return r.text, f"Gemini ({model_nama})"

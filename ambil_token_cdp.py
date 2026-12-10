@@ -50,7 +50,10 @@ def _base():
 
 def tab_stockbit():
     """Return webSocketDebuggerUrl tab Stockbit yang aktif di Thorium."""
-    tabs = cr.get(f"{_base()}/json", timeout=3).json()
+    try:
+        tabs = cr.get(f"{_base()}/json", timeout=3).json()
+    except Exception:
+        return None
     for t in tabs:
         if t.get("type") == "page" and "stockbit" in t.get("url", "").lower():
             return t.get("webSocketDebuggerUrl")

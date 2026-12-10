@@ -57,7 +57,7 @@ def premarket_gap_scanner(df_hasil, threshold_pct=2.0):
     df = df_hasil.copy()
     def _pct(s):
         if pd.isna(s): return 0.0
-        match = re.search(r'\(([+-]?\\d+\\.?\\d*)', str(s))
+        match = re.search(r'\(([+-]?\d+\.?\d*)', str(s))
         if match:
             try: return float(match.group(1))
             except: return 0.0

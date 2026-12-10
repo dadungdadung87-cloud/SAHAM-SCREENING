@@ -418,7 +418,7 @@ def jalankan_sidang(daftar_rumus, df_data, api_key, log=print, mode_tulis=True):
         df_target = daftar_rumus[i]
         n = len(df_target)
         if n == 0:
-            return i, [], n
+            return i, [], n, []
         df_seleksi = df_data[df_data['Ticker'].isin(df_target['Ticker'].tolist())].copy()
         df_seleksi['Score_Num'] = pd.to_numeric(df_seleksi['Total Score'], errors='coerce').fillna(0)
         df_sorted = df_seleksi.sort_values(by=['Score_Num', 'Volume', 'Change (%)'], ascending=[False, False, False])
@@ -434,7 +434,7 @@ def jalankan_sidang(daftar_rumus, df_data, api_key, log=print, mode_tulis=True):
                     'Tekanan_Bandar': row.get('Tekanan Bandar', 'Normal'), 'Broksum': row.get('Broksum', 'Normal')}
             mentah = ai_hakim_klasemen_cepat(data_ai, api_key, daftar_model)
             if "Error_AI" in mentah:
-                return i, [], n
+                return i, [], n, []
             tickers = _parse_top5(mentah, set(data_ai.keys()))
         baris = []
         for t in tickers:

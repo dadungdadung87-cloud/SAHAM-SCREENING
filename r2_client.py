@@ -53,8 +53,12 @@ def upload_arsip(local_path, object_name):
     if not client:
         print("⚠️ R2 belum dikonfigurasi, lewati upload.")
         return False
-    client.upload_file(local_path, bucket, object_name)
-    return True
+    try:
+        client.upload_file(local_path, bucket, object_name)
+        return True
+    except Exception as e:
+        print(f"⚠️ R2 upload gagal ({object_name}): {e}")
+        return False
 
 def download_arsip(object_name, local_path):
     client, bucket = get_r2_client()
