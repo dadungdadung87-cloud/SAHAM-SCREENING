@@ -128,7 +128,7 @@ def utama():
     else:
         fp = os.path.join(BASE, "Database", "hasil_screener.csv")
         if not os.path.exists(fp):
-            print("❌ hasil_screener.csv tidak ada — jalankan update_data.py dulu."); sys.exit(1)
+            print("❌ hasil_screener.csv tidak ada — jalankan producer DATA-CENTER dulu."); sys.exit(1)
         df = pd.read_csv(fp)
         if df.empty:
             print("❌ Data screener kosong."); sys.exit(1)
