@@ -1,116 +1,115 @@
 {
-    "stempel_data": "2026-12-09 15:44:01",
-    "versi": "v6.1",
+    "stempel_data": "2026-12-11 15:44:00",
+    "versi": "v6.2",
     "keranjang": {
         "RUMUS 1": [
-            "HMSP",
-            "SHID",
-            "POLA",
-            "VICO",
-            "MSIE"
+            "WIDI",
+            "IKBI",
+            "PLAN",
+            "ASPR",
+            "LOPI"
         ],
         "RUMUS 2": [
-            "BUDI",
-            "ARTA",
-            "INDR",
-            "MPRO",
-            "BIKE"
+            "PLAN",
+            "TRIM",
+            "",
+            "",
+            ""
         ],
         "RUMUS 3": [
-            "SHID",
-            "PART",
-            "STRK",
-            "NASI",
-            "POLA"
+            "WIDI",
+            "DOID",
+            "PLAN",
+            "ASPR",
+            "LOPI"
         ],
         "RUMUS 4": [
-            "SHID",
-            "SUPA",
-            "LPCK",
-            "KEEN",
-            "ALDO"
+            "WIDI",
+            "GPRA",
+            "WGSH",
+            "OKAS",
+            "KDTN"
         ],
         "RUMUS 5": [
-            "HMSP",
-            "POLA",
-            "VICO",
-            "BPTR",
-            "BUDI"
+            "WIDI",
+            "GPRA",
+            "ASPR",
+            "LOPI",
+            "UNIQ"
         ],
         "RUMUS 6": [
-            "NASI",
-            "POLA",
-            "HMSP",
-            "RELF",
-            "HERO"
+            "WIDI",
+            "ASPR",
+            "BIKE",
+            "WGSH",
+            "UNIQ"
         ],
         "RUMUS 7": [
-            "POLA",
-            "VICO",
-            "MSIE",
-            "BEKS",
-            "PPRO"
+            "WIDI",
+            "PLAN",
+            "PADI",
+            "MINA",
+            "BIKE"
         ],
         "RUMUS 8": [
-            "BEKS",
-            "POLA",
-            "HMSP",
-            "MSIE",
-            "SUPA"
+            "WIDI",
+            "GPRA",
+            "PLAN",
+            "ASPR",
+            "UNIQ"
         ],
         "RUMUS 9": [
-            "HMSP",
-            "PART",
-            "STRK",
-            "NASI",
-            "POLA"
+            "WIDI",
+            "BCIP",
+            "IKBI",
+            "DOID",
+            "JARR"
         ]
     },
     "keranjang_top3": {
         "RUMUS 1": [
-            "HMSP",
-            "POLA",
-            "SHID"
+            "WIDI",
+            "PLAN",
+            "ASPR"
         ],
         "RUMUS 2": [
-            "BUDI",
-            "ARTA",
-            "INDR"
+            "PLAN",
+            "TRIM"
         ],
         "RUMUS 3": [
-            "SHID",
-            "POLA",
-            "STRK"
+            "WIDI",
+            "PLAN",
+            "ASPR"
         ],
         "RUMUS 4": [
-            "SHID",
-            "SUPA",
-            "KEEN"
+            "WIDI",
+            "GPRA",
+            "WGSH"
         ],
         "RUMUS 5": [
-            "HMSP",
-            "POLA",
-            "VICO"
+            "WIDI",
+            "GPRA",
+            "ASPR"
         ],
         "RUMUS 6": [
-            "HMSP",
-            "POLA",
-            "NASI"
+            "WIDI",
+            "ASPR",
+            "BIKE"
         ],
         "RUMUS 7": [
-            "POLA",
-            "VICO",
-            "MSIE"
+            "WIDI",
+            "PLAN",
+            "BIKE"
         ],
         "RUMUS 8": [
-            "HMSP",
-            "POLA",
-            "MSIE"
+            "WIDI",
+            "GPRA",
+            "PLAN"
         ],
         "RUMUS 9": [
-            "HMSP",
-            "PART",
-            "POLA"
+            "WIDI",
+            "JARR",
+            "BCIP"
         ]
     }
 }

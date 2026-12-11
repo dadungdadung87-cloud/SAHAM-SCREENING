@@ -1,20 +1,4 @@
 {
-  "2026-10-27": [
-    "AADI",
-    "AALI",
-    "ANDI",
-    "ARII",
-    "HMSP",
-    "INTP",
-    "ISSP",
-    "JSMR",
-    "PSAT",
-    "PTSP",
-    "PWON",
-    "SBMA",
-    "TMPO",
-    "UNIQ"
-  ],
   "2026-10-28": [
     "ACES",
     "AGII",
@@ -586,5 +570,24 @@
     "STRK",
     "SUPA",
     "VICO"
+  ],
+  "2026-12-11": [
+    "ASPR",
+    "BCIP",
+    "BIKE",
+    "DOID",
+    "GPRA",
+    "IKBI",
+    "JARR",
+    "KDTN",
+    "LOPI",
+    "MINA",
+    "OKAS",
+    "PADI",
+    "PLAN",
+    "TRIM",
+    "UNIQ",
+    "WGSH",
+    "WIDI"
   ]
 }
