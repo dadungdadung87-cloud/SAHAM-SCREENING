@@ -50,7 +50,7 @@ def render_tab_market(df_hasil, rejim_pasar):
     def render_top_table(df_top, cols, format_dict):
         styler = df_top[cols].style.format(format_dict)
         tabel_warna = styler.map(ui.warna_tabel, subset=['Change (%)']) if hasattr(styler, 'map') else styler.applymap(ui.warna_tabel, subset=['Change (%)'])
-        st.dataframe(tabel_warna, use_container_width=True, hide_index=True)
+        st.dataframe(tabel_warna, width="stretch", hide_index=True)
 
     with c1:
         st.markdown("#### 🔥 Top Gainers")
@@ -91,7 +91,7 @@ def render_tab_screener(df_hasil, master_filters, manual_override_cb):
     ]
 
     with st.expander("🛠️ Buka Panel Filter Lengkap (Dikelompokkan)", expanded=False):
-        st.button("🔄 Reset Semua Filter ke Bawaan (Semua)", on_click=reset_semua_filter, use_container_width=True)
+        st.button("🔄 Reset Semua Filter ke Bawaan (Semua)", on_click=reset_semua_filter, width="stretch")
 
         def _render_grup(nama_grup, daftar_key, col_count=3):
             st.markdown(f"**{nama_grup}**")
@@ -296,7 +296,7 @@ def render_tab_screener(df_hasil, master_filters, manual_override_cb):
     styler_obj = df_tampil[kolom_ada].style.format(format_dict)
     subset_warna = [c for c in kolom_ada if c not in ["Ticker", "Auto Trading Plan"]]
     tabel_akhir = styler_obj.map(ui.warna_tabel, subset=subset_warna) if hasattr(styler_obj, 'map') else styler_obj.applymap(ui.warna_tabel, subset=subset_warna)
-    st.dataframe(tabel_akhir, use_container_width=True, hide_index=True)
+    st.dataframe(tabel_akhir, width="stretch", hide_index=True)
 
     st.markdown("---")
     col_dl, col_wl = st.columns([1, 1])

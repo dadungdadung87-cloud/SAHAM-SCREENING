@@ -109,47 +109,64 @@ def layout_palette(daftar):
         active_path="saham/", css_extra=css_extra)
 
 
+TTL_SAHAM_DETIK = 6 * 24 * 3600  # 6 hari — selaras cron Sabtu-Minggu agar semua ticker kebagian
+
+
+def prioritaskan_ticker(tickers, out_dir=OUT_DIR, ttl_detik=TTL_SAHAM_DETIK, now_ts=None):
+    """Urutkan ticker valid: file yang belum ada didahulukan, lalu mtime terlama."""
+    now_ts = time.time() if now_ts is None else now_ts
+    bersih, sudah = [], set()
+    for raw in tickers:
+        t = str(raw).strip().upper()
+        if not t or len(t) > 6 or not t.isalpha() or t in sudah:
+            continue
+        sudah.add(t)
+        out_f = os.path.join(out_dir, f"{t}.html")
+        if not os.path.exists(out_f):
+            bersih.append((0, 0.0, t, True))
+        else:
+            mt = os.path.getmtime(out_f)
+            bersih.append((1, mt, t, (now_ts - mt) > ttl_detik))
+    bersih.sort(key=lambda x: (x[0], x[1], x[2]))
+    return [(t, perlu) for _, _, t, perlu in bersih]
+
+
 def utama(args):
     os.makedirs(OUT_DIR, exist_ok=True)
     feed = pd.read_csv(os.path.join(BASE, "Database", "hasil_screener.csv"))
-    nama_map = {}
     if "Nama" not in feed.columns:
-        # coba dari konfigurasi names purbaya-style tidak ada; pakai kode saja
         feed["Nama"] = ""
     tickers = args if args else feed["Ticker"].astype(str).str.strip().tolist()
-    daftar_palette = []
+    antrean = prioritaskan_ticker(tickers, OUT_DIR, TTL_SAHAM_DETIK)
     dibuat = 0
-    for t in tickers:
-        t = t.strip().upper()
-        if not t or len(t) > 6 or not t.isalpha():
+    for t, perlu in antrean:
+        if not perlu:
             continue
         out_f = os.path.join(OUT_DIR, f"{t}.html")
         bars_file = os.path.join(OUT_DIR, f"{t}.json")
-        # cache 20 jam — regenerasi berat hanya jika file lama
-        perlu = (not os.path.exists(out_f)) or (time.time() - os.path.getmtime(out_f) > 20 * 3600)
-        if perlu:
-            bars = ambil_ohlcv(t)
-            if not bars:
-                continue
-            first = bars[0]; last = bars[-1]
-            chg = (last[4] - bars[-2][4]) / bars[-2][4] * 100 if len(bars) > 1 else 0
-            lastd = {"close": last[4], "chg": round(chg, 2)}
-            with open(out_f, "w") as f:
-                f.write(layout_saham(t, t, json.dumps(bars), lastd))
-            with open(bars_file, "w") as f:
-                json.dump(bars, f)
-            daftar_palette.append({"code": t, "name": ""})
-            dibuat += 1
-            time.sleep(0.4)  # sopan ke Yahoo
-            if dibuat >= 300:  # batas aman per run
-                print(f"batas 300/run tercapai — sisanya besok"); break
-        else:
-            daftar_palette.append({"code": t, "name": ""})
-    # palette index
-    daftar_palette.sort(key=lambda r: r["code"])
+        bars = ambil_ohlcv(t)
+        if not bars:
+            continue
+        last = bars[-1]
+        chg = (last[4] - bars[-2][4]) / bars[-2][4] * 100 if len(bars) > 1 else 0
+        lastd = {"close": last[4], "chg": round(chg, 2)}
+        with open(out_f, "w") as f:
+            f.write(layout_saham(t, t, json.dumps(bars), lastd))
+        with open(bars_file, "w") as f:
+            json.dump(bars, f)
+        dibuat += 1
+        time.sleep(0.4)  # sopan ke Yahoo
+        if dibuat >= 300:  # batas aman per run
+            print("batas 300/run tercapai — sisanya run berikutnya")
+            break
+    # palette index: sertakan SEMUA halaman saham yang sudah terbentuk di docs/saham/
+    daftar_palette = []
+    for fn in sorted(os.listdir(OUT_DIR)):
+        if fn.endswith(".html") and fn != "index.html":
+            daftar_palette.append({"code": fn[:-5], "name": ""})
     with open(os.path.join(OUT_DIR, "index.html"), "w") as f:
         f.write(layout_palette(daftar_palette))
-    print(f"✅ {dibuat} halaman baru + palette: docs/saham/index.html (total {len(daftar_palette)})")
+    print(f"✅ {dibuat} halaman baru/diperbarui + palette: docs/saham/index.html (total {len(daftar_palette)})")
 
 
 if __name__ == "__main__":

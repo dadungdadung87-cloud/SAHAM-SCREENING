@@ -309,8 +309,8 @@ def muat_skor_pembekal(base_dir=None):
 
 
 def hitung_rumus(df, momentum_30m=None):
-    """Rumus v6.1 — identik dengan app.py PART 12. Wajib argumen momentum_30m (gabungan
-    rebound-dari-low + naik-dari-open dari muat_rebound_state & muat_open_state)."""
+    """Rumus BSJP v6.2 (satu sumber untuk bot headless & web app.py). Wajib argumen momentum_30m
+    (gabungan rebound-dari-low + naik-dari-open dari muat_rebound_state & muat_open_state)."""
     out = {i: pd.DataFrame() for i in range(1, 10)}
     if df is None or df.empty or 'Tekanan Bandar' not in df.columns:
         return out

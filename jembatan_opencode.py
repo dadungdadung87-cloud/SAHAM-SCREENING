@@ -85,35 +85,53 @@ def kirim_menu(token, chat_id):
 
 
 def status_porto(token, chat_id):
-    """Ringkasan 9 arena: jumlah saham, modal terpakai, realized P/L."""
-    import csv
+    """Ringkasan 9 arena (Top 5 riil + Shadow Top 3): jumlah saham, modal terpakai, realized P/L."""
     baris = []
     total_modal, total_rp, total_saham = 0.0, 0.0, 0
+    sh_modal, sh_rp, sh_saham = 0.0, 0.0, 0
     try:
         for i in range(1, 10):
             fp = os.path.join(BASE, "Database", f"portofolio_aktif_rumus_{i}.csv")
             fh = os.path.join(BASE, "Database", f"histori_transaksi_rumus_{i}.csv")
+            sp = os.path.join(BASE, "Database", f"shadow_top3_rumus_{i}.csv")
+            sh = os.path.join(BASE, "Database", f"shadow_top3_history_rumus_{i}.csv")
             nsaham = modal = rp = 0
             if os.path.exists(fp):
                 with open(fp) as f:
                     nsaham = max(0, sum(1 for _ in f) - 1)
                 try:
                     dfp = pd_read_csv(fp)
-                    modal = float(dfp.get("Total_Modal", pd.Series(dtype=float)).fillna(0).sum())
+                    modal = sum(r.get("Total_Modal", 0.0) for r in dfp)
                 except Exception:
                     modal = 0.0
             if os.path.exists(fh):
                 try:
                     dfh = pd_read_csv(fh)
-                    rp = float(dfh.get("Total_Return_Rp", pd.Series(dtype=float)).fillna(0).sum())
+                    rp = sum(r.get("Total_Return_Rp", 0.0) for r in dfh)
                 except Exception:
                     rp = 0.0
+            if os.path.exists(sp):
+                try:
+                    dsp = pd_read_csv(sp)
+                    sh_saham += len(dsp)
+                    sh_modal += sum(r.get("Total_Modal", 0.0) for r in dsp)
+                except Exception:
+                    pass
+            if os.path.exists(sh):
+                try:
+                    dsh = pd_read_csv(sh)
+                    sh_rp += sum(r.get("Total_Return_Rp", 0.0) for r in dsh)
+                except Exception:
+                    pass
             total_saham += nsaham
             total_modal += modal
             total_rp += rp
             baris.append(f"Arena {i}: {nsaham} saham | modal Rp {modal:,.0f} | realized Rp {rp:,.0f}")
-        teks = ("📊 <b>Status Portofolio</b>\n<pre>" + _esc("\n".join(baris)) +
-                f"\nTOTAL: {total_saham} saham | modal Rp {total_modal:,.0f} | realized Rp {total_rp:,.0f}</pre>")
+        teks = (
+            "📊 <b>Status Portofolio</b>\n<pre>" + _esc("\n".join(baris)) +
+            f"\nTOTAL TOP5 : {total_saham} saham | modal Rp {total_modal:,.0f} | realized Rp {total_rp:,.0f}"
+            f"\nSHADOW TOP3: {sh_saham} saham | modal Rp {sh_modal:,.0f} | realized Rp {sh_rp:,.0f}</pre>"
+        )
     except Exception as e:
         teks = f"⚠️ Gagal baca portofolio: <pre>{_esc(str(e))}</pre>"
     kirim(token, chat_id, teks)

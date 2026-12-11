@@ -23,7 +23,7 @@ def _jalankan_dan_simpan_autopilot(daftar_rumus, df_hasil, api_key, stempel_data
         for i in range(1, 10)
     ])
     st.markdown("#### 🧾 Laporan Sidang (Transparan)")
-    st.dataframe(df_laporan, use_container_width=True, hide_index=True)
+    st.dataframe(df_laporan, width="stretch", hide_index=True)
     if any(laporan[i]["status"] == "✅ Sukses" for i in range(1, 10)):
         try:
             with open(ai.FILE_CACHE_AUTOPILOT, "w") as f:
@@ -51,6 +51,40 @@ def render_tab_asisten_ai(df_hasil, daftar_rumus_v6, autorefresh_ok, st_autorefr
     tab_screener, tab_ai = st.tabs(["🎯 Screener Spesial", "🧠 Asisten AI"])
 
     with tab_screener:
+        # Ringkasan Konsensus Lintas 9 Rumus (histori: >=2 rumus WR lebih tinggi)
+        kemunculan = {}
+        for r_idx in range(1, 10):
+            df_r = daftar_rumus_v6.get(r_idx, pd.DataFrame())
+            if df_r.empty or "Ticker" not in df_r.columns:
+                continue
+            for t in df_r["Ticker"].astype(str).str.upper().unique():
+                kemunculan.setdefault(t, []).append(r_idx)
+        kons_list = [(t, rs) for t, rs in kemunculan.items() if len(rs) >= 2]
+        if kons_list:
+            kons_list.sort(key=lambda x: (-len(x[1]), x[0]))
+            df_kons = pd.DataFrame([
+                {
+                    "Ticker": t,
+                    "Jml Rumus": len(rs),
+                    "Muncul di": ", ".join(f"R{x}" for x in rs),
+                }
+                for t, rs in kons_list
+            ])
+            info_cols = [c for c in ["Ticker", "Harga (Rp)", "Change (%)", "Value Transaksi", "Total Score", "Rekomendasi"] if c in df_hasil.columns]
+            if info_cols:
+                df_kons = df_kons.merge(df_hasil[info_cols].drop_duplicates("Ticker"), on="Ticker", how="left")
+            with st.expander(f"⭐ Konsensus Lintas Rumus Hari Ini ({len(df_kons)} saham muncul ≥ 2 rumus)", expanded=True):
+                st.caption("Saham yang lolos ≥ 2 rumus sekaligus secara historis memiliki winrate lebih kuat dibanding sinyal tunggal.")
+                fmt_k = {}
+                if "Harga (Rp)" in df_kons: fmt_k["Harga (Rp)"] = ui.format_angka
+                if "Change (%)" in df_kons: fmt_k["Change (%)"] = ui.format_pct
+                if "Value Transaksi" in df_kons: fmt_k["Value Transaksi"] = ui.format_singkat_rp
+                sty_k = df_kons.style.format(fmt_k) if fmt_k else df_kons.style
+                if "Change (%)" in df_kons:
+                    sty_k = sty_k.map(ui.warna_tabel, subset=["Change (%)"])
+                st.dataframe(sty_k, width="stretch", hide_index=True)
+                ui.render_salin_dengan_acak(df_kons["Ticker"].tolist(), key_state="acak_konsensus", key_btn="btn_acak_konsensus")
+
         opsi_rumus = [
             "RUMUS 1 : Hajar Kanan Momentum 🥊",
             "RUMUS 2 : Marubozu Breakout 💥",
@@ -117,7 +151,7 @@ def render_tab_asisten_ai(df_hasil, daftar_rumus_v6, autorefresh_ok, st_autorefr
                             st.markdown("### 📋 Tabel Master Portofolio (Siap Salin)")
                             for kunci in keranjang_ss:
                                 keranjang_ss[kunci] = (keranjang_ss[kunci] + ["", "", "", "", ""])[:5]
-                            st.data_editor(pd.DataFrame(keranjang_ss), use_container_width=True, hide_index=True)
+                            st.data_editor(pd.DataFrame(keranjang_ss), width="stretch", hide_index=True)
 
             with tab_manual:
                 st.markdown("Paste saham yang MASIH MERAH / SIDEWAYS. AI akan mencari siapa yang siap terbang besok.")
@@ -166,13 +200,13 @@ def render_tab_asisten_ai(df_hasil, daftar_rumus_v6, autorefresh_ok, st_autorefr
                             else:
                                 df_spread = pd.DataFrame({f"RONDE {i}": (hasil_ronde.get(i, []) + ["", "", "", "", ""])[:5] for i in range(1, 10)})
                                 st.markdown("### 📋 Spreadsheet Top-5 per Ronde (Siap Salin)")
-                                st.data_editor(df_spread, use_container_width=True, hide_index=True)
+                                st.data_editor(df_spread, width="stretch", hide_index=True)
                                 freq = Counter()
                                 for i in range(1, 10):
                                     freq.update(hasil_ronde.get(i, []))
                                 if freq:
                                     st.markdown("### 🏆 Rekap Konsistensi (semakin sering muncul = semakin dipercaya AI)")
-                                    st.dataframe(pd.DataFrame(freq.most_common(), columns=["Ticker", "Muncul (dari 9 Ronde)"]), use_container_width=True, hide_index=True)
+                                    st.dataframe(pd.DataFrame(freq.most_common(), columns=["Ticker", "Muncul (dari 9 Ronde)"]), width="stretch", hide_index=True)
 
         elif "Forensik Bandar" in pilihan_ai:
             st.subheader("📡 Radar Pencari Model Gemini Aktif (Live Server)")
@@ -215,7 +249,7 @@ def render_tab_asisten_ai(df_hasil, daftar_rumus_v6, autorefresh_ok, st_autorefr
                                 progress_bar.progress((i + 1) / len(daftar_model_aktif))
                                 time.sleep(2)
                             status_text.success("🎉 Pengecekan Server Google Selesai!")
-                            st.dataframe(pd.DataFrame(hasil_rekap), use_container_width=True)
+                            st.dataframe(pd.DataFrame(hasil_rekap), width="stretch")
 
         elif "Pemburu ARA" in pilihan_ai:
             st.subheader("🎯 Pemburu ARA — 2 Bagian")
@@ -247,7 +281,7 @@ def render_tab_asisten_ai(df_hasil, daftar_rumus_v6, autorefresh_ok, st_autorefr
                         st.markdown("#### 📋 Tabel Master Portofolio (Siap Salin)")
                         for kunci in keranjang_ss:
                             keranjang_ss[kunci] = (keranjang_ss[kunci] + ["", "", "", "", ""])[:5]
-                        st.data_editor(pd.DataFrame(keranjang_ss), use_container_width=True, hide_index=True)
+                        st.data_editor(pd.DataFrame(keranjang_ss), width="stretch", hide_index=True)
 
             st.markdown("---")
             st.markdown("### 📡 Bagian 2 — Radar Live Top-5 (Sumber AI yang Sama)")
@@ -280,7 +314,7 @@ def render_tab_asisten_ai(df_hasil, daftar_rumus_v6, autorefresh_ok, st_autorefr
             if keranjang_radar:
                 df_radar = pd.DataFrame({k: (v + ["", "", "", "", ""])[:5] for k, v in keranjang_radar.items()})
                 st.markdown("#### 🏆 Top-5 per Rumus (hasil sidang AI — identik dengan Daftar Belanja)")
-                st.dataframe(df_radar, use_container_width=True, hide_index=True)
+                st.dataframe(df_radar, width="stretch", hide_index=True)
                 lbl = {"cache_cocok": "⚡ cache sidang (data belum berubah)", "sinyal": "📄 file sinyal aktif", "sidang_baru": "🤖 sidang AI baru saja dijalankan"}.get(sumber_radar, sumber_radar)
                 st.caption(f"Sumber: {lbl}.")
             else:

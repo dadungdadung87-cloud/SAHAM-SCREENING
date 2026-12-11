@@ -107,7 +107,7 @@ def render_tab_v7(df_hasil, daftar_rumus_v6):
             sty = sty.map(warnai_skor, subset=kolom_skor)
         if "Change (%)" in df_tampil.columns:
             sty = sty.map(ui.warna_tabel, subset=["Change (%)"])
-        st.dataframe(sty, use_container_width=True, hide_index=True)
+        st.dataframe(sty, width="stretch", hide_index=True)
 
         c_dl1, c_dl2 = st.columns(2)
         c_dl1.download_button(
@@ -141,7 +141,7 @@ def render_tab_v7(df_hasil, daftar_rumus_v6):
                 df_v7_hasil[df_v7_hasil["_dobel"]][kolom_dobel].style.format(
                     {"Harga (Rp)": ui.format_angka, "Skor Komposit": lambda v: f"{v:.1f}"}
                 ),
-                use_container_width=True, hide_index=True,
+                width="stretch", hide_index=True,
             )
     else:
         st.info("Tidak ada kandidat v7 yang overlap dengan 9 rumus BSJP saat ini.")

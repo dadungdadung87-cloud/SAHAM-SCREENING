@@ -342,7 +342,7 @@ def render_salin_dengan_acak(daftar_ticker, key_state, key_btn):
     with col_kode:
         st.code("\n".join(st.session_state.get(key_state, daftar_ticker)), language="text")
     with col_btn:
-        st.button("🔀", key=key_btn, on_click=_acak, use_container_width=True,
+        st.button("🔀", key=key_btn, on_click=_acak, width="stretch",
                   help="Acak urutan — dijamin berbeda setiap klik")
 
 
@@ -371,7 +371,7 @@ def render_strategy_table(df_subset, file_name):
         subset_warna = [c for c in kolom_tampil if c not in ["Ticker", "Auto Trading Plan"]]
         tabel_jadi = styler.map(warna_tabel, subset=subset_warna) if hasattr(styler, 'map') else styler.applymap(warna_tabel, subset=subset_warna)
 
-        st.dataframe(tabel_jadi, use_container_width=True, hide_index=True)
+        st.dataframe(tabel_jadi, width="stretch", hide_index=True)
 
         c1, c2 = st.columns([1, 1])
         buffer = io.BytesIO()

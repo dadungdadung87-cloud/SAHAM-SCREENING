@@ -34,7 +34,7 @@ def render_tab_portofolio():
 
     col_beli, col_jual = st.columns(2)
     with col_beli:
-        if st.button("🛒 EKSEKUSI BELI Semua Sinyal!", type="primary", use_container_width=True,
+        if st.button("🛒 EKSEKUSI BELI Semua Sinyal!", type="primary", width="stretch",
                      help="Beli seluruh kertas belanja yang lolos kurasi (alokasi saldo dinamis per rumus). Tidak ada penjualan."):
             try:
                 proses = _jalankan_bot_locked("bot_simulator.py --beli-only", "Bot mengeksekusi pembelian dengan harga terakhir...")
@@ -51,7 +51,7 @@ def render_tab_portofolio():
                 st.error(f"Sistem web gagal memanggil file bot: {e}")
 
     with col_jual:
-        if st.button("💸 JUAL SORE Semua Posisi!", use_container_width=True,
+        if st.button("💸 JUAL SORE Semua Posisi!", width="stretch",
                      help="Menutup semua posisi yang belum tersentuh TP/SL (saham suspend ikut dijual @ harga penutupan terakhir). Tidak ada pembelian."):
             try:
                 proses = _jalankan_bot_locked("bot_simulator.py --jual-only", "Bot mengeksekusi penjualan (TP/CL/square-off)...")
@@ -74,7 +74,7 @@ def render_tab_portofolio():
         st.error("Konfirmasi terakhir: seluruh data aktif Tab Portfolio akan dikosongkan dan kondisi kosong dikirim ke R2.")
         reset_ya, reset_batal = st.columns(2)
         with reset_ya:
-            if st.button("✅ YA, RESET KE Rp100 JUTA", type="primary", use_container_width=True, key="reset_porto_ya"):
+            if st.button("✅ YA, RESET KE Rp100 JUTA", type="primary", width="stretch", key="reset_porto_ya"):
                 try:
                     hasil_reset = _jalankan_bot_locked("reset_porto.py --yes", "Mengarsipkan & mereset 9 arena...", timeout=120)
                     if hasil_reset.returncode != 0:
@@ -90,16 +90,16 @@ def render_tab_portofolio():
                 except Exception as e:
                     st.error(f"Sistem web gagal menjalankan reset: {e}")
         with reset_batal:
-            if st.button("↩️ Batal Reset", use_container_width=True, key="reset_porto_batal"):
+            if st.button("↩️ Batal Reset", width="stretch", key="reset_porto_batal"):
                 st.session_state["konfirmasi_reset_porto"] = False
                 st.rerun()
-    elif st.button("🔄 Reset Portfolio ke Kondisi Awal", use_container_width=True, key="reset_porto_mulai"):
+    elif st.button("🔄 Reset Portfolio ke Kondisi Awal", width="stretch", key="reset_porto_mulai"):
         st.session_state["konfirmasi_reset_porto"] = True
         st.rerun()
 
     col_backup, col_restore = st.columns(2)
     with col_backup:
-        if st.button("💾 Backup Portofolio ke R2", use_container_width=True):
+        if st.button("💾 Backup Portofolio ke R2", width="stretch"):
             with st.spinner("Mengunggah seluruh Database ke Cloudflare R2..."):
                 ok = r2_client.upload_database()
             if ok:
@@ -107,7 +107,7 @@ def render_tab_portofolio():
             else:
                 st.error("❌ Gagal backup ke R2.")
     with col_restore:
-        if st.button("⬇️ Tarik Portofolio dari R2", use_container_width=True):
+        if st.button("⬇️ Tarik Portofolio dari R2", width="stretch"):
             with st.spinner("Menarik data portofolio terbaru dari R2..."):
                 ok = r2_client.download_database()
             if ok:
@@ -150,7 +150,7 @@ def render_tab_portofolio():
                 st.session_state["konfirmasi_sapu_sinyal"] = False
                 st.rerun()
     else:
-        if st.button("🗑️ Kosongkan Semua Daftar Belanja (9 Rumus)", use_container_width=True,
+        if st.button("🗑️ Kosongkan Semua Daftar Belanja (9 Rumus)", width="stretch",
                      help="Hapus kertas belanja yang tidak ingin Anda beli — lokal & R2 sekaligus"):
             st.session_state["konfirmasi_sapu_sinyal"] = True
             st.rerun()
@@ -207,7 +207,7 @@ def render_tab_portofolio():
     with sub1:
         if os.path.exists(file_sinyal):
             st.success("🔥 Sinyal AI (Kertas Belanja) diterima! Tunggu Anda menekan tombol 🛒 **EKSEKUSI BELI** di atas atau jadwal otomatis 15:45.")
-            st.dataframe(dl.muat_sinyal_arena(nomor_rumus), use_container_width=True, hide_index=True)
+            st.dataframe(dl.muat_sinyal_arena(nomor_rumus), width="stretch", hide_index=True)
         else:
             st.info(f"KOSONG. Belum ada sinyal masuk untuk {pilihan_arena}, atau bot sudah membelinya dan membakar kertas belanja.")
 
@@ -217,7 +217,7 @@ def render_tab_portofolio():
             for c in ['Harga_Beli', 'Target_TP', 'Target_CL', 'Total_Modal']:
                 if c in df_pt.columns:
                     df_pt[c] = df_pt[c].apply(lambda x: f"Rp {x:,.0f}".replace(",", "."))
-            st.dataframe(df_pt, use_container_width=True, hide_index=True)
+            st.dataframe(df_pt, width="stretch", hide_index=True)
         else:
             st.info("📦 Gudang kosong. Belum ada saham yang dibeli atau semua sudah terjual (Masuk ke Lapis 2).")
 
@@ -233,7 +233,7 @@ def render_tab_portofolio():
             if kw:
                 styler = styler.map(warnai_profit, subset=kw) if hasattr(styler, "map") else styler.applymap(warnai_profit, subset=kw)
             fmt = {c: f for c, f in [('Harga_Beli', "Rp {:,.0f}"), ('Harga_Jual', "Rp {:,.0f}"), ('Total_Return_Rp', "Rp {:,.0f}"), ('Return_%', "{:.2f}%")] if c in df_ht.columns}
-            st.dataframe(styler.format(fmt), use_container_width=True, hide_index=True)
+            st.dataframe(styler.format(fmt), width="stretch", hide_index=True)
         else:
             st.info(f"📭 Belum ada riwayat penjualan saham untuk {pilihan_arena}.")
 
@@ -276,12 +276,12 @@ def render_tab_portofolio():
     sub_s1, sub_s2 = st.tabs(["🟢 Posisi Shadow Aktif", "📚 Histori Shadow"])
     with sub_s1:
         if not df_sp.empty:
-            st.dataframe(df_sp, use_container_width=True, hide_index=True)
+            st.dataframe(df_sp, width="stretch", hide_index=True)
         else:
             st.info("📦 Belum ada posisi shadow. Beli virtual pertama terjadi jam 15:45 setelah sidang AI.")
     with sub_s2:
         if not df_sh.empty:
             df_sh_t = df_sh.sort_values(by='Tanggal_Jual', ascending=False).reset_index(drop=True) if 'Tanggal_Jual' in df_sh.columns else df_sh
-            st.dataframe(df_sh_t, use_container_width=True, hide_index=True)
+            st.dataframe(df_sh_t, width="stretch", hide_index=True)
         else:
             st.info("📭 Belum ada histori shadow (muncul setelah posisi virtual terjual via TP/CL/square-off).")

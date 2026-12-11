@@ -67,6 +67,41 @@ def render_tab_riwayat():
     k4.metric("🏆 Trade Terbaik", f"{best['Return_%']:+.2f}%", delta=f"{best['Ticker']} (R{int(str(best['Rumus'])[1:])})" if best is not None else "-")
     k5.metric("💀 Trade Terburuk", f"{worst['Return_%']:+.2f}%", delta=f"{worst['Ticker']} (R{int(str(worst['Rumus'])[1:])})" if worst is not None else "-")
 
+    # Kurva Equity Kumulatif & Perbandingan Era Pra-v6.2 vs v6.2 (>= 2026-12-11)
+    df_eq = df_riwayat.copy()
+    df_eq["_dt_jual"] = pd.to_datetime(df_eq.get("Tanggal_Jual"), errors="coerce")
+    df_eq["_dt_beli"] = pd.to_datetime(df_eq.get("Tanggal_Beli"), errors="coerce")
+    df_eq_valid = df_eq.dropna(subset=["_dt_jual"]).sort_values("_dt_jual")
+    if not df_eq_valid.empty:
+        with st.expander("📈 Kurva Equity & Pemantau Era Aturan BSJP (Pra-v6.2 vs v6.2)", expanded=False):
+            df_eq_valid["_tgl_jual"] = df_eq_valid["_dt_jual"].dt.strftime("%Y-%m-%d")
+            harian = df_eq_valid.groupby("_tgl_jual")["Total_Return_Rp"].sum().cumsum()
+            st.line_chart(harian)
+            st.caption("Kurva akumulasi Realized P/L gabungan 9 arena per tanggal jual.")
+
+            batas_v62 = pd.Timestamp("2026-12-11")
+            era_rows = []
+            for label_era, mask in [
+                ("Pra-v6.2 (beli < 11 Des 2026)", df_eq["_dt_beli"] < batas_v62),
+                ("Era v6.2 (beli ≥ 11 Des 2026)", df_eq["_dt_beli"] >= batas_v62),
+            ]:
+                sub_e = df_eq[mask]
+                if sub_e.empty:
+                    era_rows.append({"Era": label_era, "Trade": 0, "Winrate": "-", "Profit Factor": "-", "Total P/L": "Rp 0"})
+                else:
+                    w_e = int((sub_e["Return_%"] > 0).sum())
+                    gp_e = sub_e.loc[sub_e["Total_Return_Rp"] > 0, "Total_Return_Rp"].sum()
+                    gl_e = abs(sub_e.loc[sub_e["Total_Return_Rp"] < 0, "Total_Return_Rp"].sum())
+                    pf_e = "∞" if gl_e == 0 and gp_e > 0 else (f"{gp_e / gl_e:.2f}" if gl_e > 0 else "0.00")
+                    era_rows.append({
+                        "Era": label_era,
+                        "Trade": len(sub_e),
+                        "Winrate": f"{w_e / len(sub_e) * 100:.1f}%",
+                        "Profit Factor": pf_e,
+                        "Total P/L": f"Rp {sub_e['Total_Return_Rp'].sum():,.0f}".replace(",", "."),
+                    })
+            st.dataframe(pd.DataFrame(era_rows), width="stretch", hide_index=True)
+
     sub_arena, sub_semua, sub_peringkat, sub_status = st.tabs(
         ["🏟️ Semua Arena (Lapis 2)", "📋 Semua Transaksi", "🏅 Leaderboard Rumus", "🧾 Breakdown Status"])
 
@@ -100,7 +135,7 @@ def render_tab_riwayat():
             fmt = {c: "Rp {:,.0f}" for c in ["Harga_Beli", "Harga_Jual", "Total_Return_Rp"] if c in hist_a.columns}
             if "Return_%" in hist_a.columns:
                 fmt["Return_%"] = "{:+.2f}%"
-            st.dataframe(sty.format(fmt) if fmt else sty, use_container_width=True, hide_index=True)
+            st.dataframe(sty.format(fmt) if fmt else sty, width="stretch", hide_index=True)
 
     with sub_semua:
         c1, c2, c3, c4 = st.columns(4)
@@ -122,7 +157,7 @@ def render_tab_riwayat():
         fmt2 = {c: "Rp {:,.0f}" for c in ["Harga_Beli", "Harga_Jual", "Total_Return_Rp"] if c in df_tampil.columns}
         if "Return_%" in df_tampil.columns:
             fmt2["Return_%"] = "{:+.2f}%"
-        st.dataframe(df_tampil.style.format(fmt2) if fmt2 else df_tampil, use_container_width=True, hide_index=True)
+        st.dataframe(df_tampil.style.format(fmt2) if fmt2 else df_tampil, width="stretch", hide_index=True)
         if not df_s.empty:
             st.download_button("📥 Download CSV", df_s.to_csv(index=False).encode(),
                                file_name=f"riwayat_transaksi_{datetime.now().strftime('%Y%m%d_%H%M')}.csv", mime="text/csv")
@@ -138,7 +173,7 @@ def render_tab_riwayat():
         g_r["Total_PL"] = g_r["Total_PL"].map(lambda v: f"Rp {v:,.0f}".replace(",", "."))
         g_r["Equity"] = g_r["Equity"].map(lambda v: f"Rp {v:,.0f}".replace(",", "."))
         g_r["Rata_Return"] = g_r["Rata_Return"].map(lambda v: f"{v:+.2f}%")
-        st.dataframe(g_r, use_container_width=True, hide_index=True)
+        st.dataframe(g_r, width="stretch", hide_index=True)
         st.caption("Diurutkan dari P/L terbesar. Equity = modal awal Rp100jt + P/L terealisasi arena tsb.")
         st.bar_chart(df_riwayat.groupby("Rumus")["Total_Return_Rp"].sum())
 
@@ -148,7 +183,7 @@ def render_tab_riwayat():
         ).reset_index().sort_values("Jumlah", ascending=False)
         g_s["Total_PL"] = g_s["Total_PL"].map(lambda v: f"Rp {v:,.0f}".replace(",", "."))
         g_s["Rata_Return"] = g_s["Rata_Return"].map(lambda v: f"{v:+.2f}%")
-        st.dataframe(g_s, use_container_width=True, hide_index=True)
+        st.dataframe(g_s, width="stretch", hide_index=True)
         st.caption("Statistik per jenis exit: TP, CL, square-off, suspend, dll.")
     st.markdown("---")
 
@@ -182,10 +217,10 @@ def render_tab_detektif(df_hasil):
                     gc1, gc2 = st.columns(2)
                     with gc1:
                         st.markdown("##### ⬆️ Gap Up >2%")
-                        st.dataframe(gs["gap_up"], hide_index=True, use_container_width=True) if not gs["gap_up"].empty else st.info("Tidak ada")
+                        st.dataframe(gs["gap_up"], hide_index=True, width="stretch") if not gs["gap_up"].empty else st.info("Tidak ada")
                     with gc2:
                         st.markdown("##### ⬇️ Gap Down >2%")
-                        st.dataframe(gs["gap_down"], hide_index=True, use_container_width=True) if not gs["gap_down"].empty else st.info("Tidak ada")
+                        st.dataframe(gs["gap_down"], hide_index=True, width="stretch") if not gs["gap_down"].empty else st.info("Tidak ada")
             with sub2:
                 st.markdown("#### 🧮 Position Sizing Calculator")
                 ps_c1, ps_c2, ps_c3, ps_c4 = st.columns(4)
@@ -200,7 +235,7 @@ def render_tab_detektif(df_hasil):
                 st.markdown("---")
                 st.markdown("#### 🏆 Leaderboard Rumus BSJP")
                 lb_af = af.strategy_leaderboard()
-                st.dataframe(lb_af, use_container_width=True, hide_index=True) if lb_af is not None else st.info("Belum ada data histori transaksi.")
+                st.dataframe(lb_af, width="stretch", hide_index=True) if lb_af is not None else st.info("Belum ada data histori transaksi.")
                 st.markdown("---")
                 st.markdown("#### 📉 Drawdown Analysis")
                 rd_c1, _ = st.columns([1, 3])
@@ -338,24 +373,24 @@ def render_tab_detektif(df_hasil):
     tpl = st.columns(4)
     aksi = None
     with tpl[0]:
-        if st.button("🩺 Otopsi H-1", use_container_width=True):
+        if st.button("🩺 Otopsi H-1", width="stretch"):
             aksi = "otopsi"
-        if st.button("🚫 Kenapa lolos radar?", use_container_width=True):
+        if st.button("🚫 Kenapa lolos radar?", width="stretch"):
             aksi = "lolos"
     with tpl[1]:
-        if st.button("📈 Tren 50H (MA5/20/50)", use_container_width=True):
+        if st.button("📈 Tren 50H (MA5/20/50)", width="stretch"):
             aksi = "tren"
-        if st.button("🎯 Checklist siap gap-up", use_container_width=True):
+        if st.button("🎯 Checklist siap gap-up", width="stretch"):
             aksi = "gapup"
     with tpl[2]:
-        if st.button("🧬 Ciri ledakan (naratif)", use_container_width=True):
+        if st.button("🧬 Ciri ledakan (naratif)", width="stretch"):
             aksi = "dna"
-        if st.button("⏱️ Fokus sesi akhir 14:00+", use_container_width=True):
+        if st.button("⏱️ Fokus sesi akhir 14:00+", width="stretch"):
             aksi = "sesi"
     with tpl[3]:
-        if st.button("💡 Usulan rumus baru", use_container_width=True):
+        if st.button("💡 Usulan rumus baru", width="stretch"):
             aksi = "rumus"
-        if st.button("🗑️ Bersihkan chat", use_container_width=True):
+        if st.button("🗑️ Bersihkan chat", width="stretch"):
             st.session_state["chat_detektif"] = []
             st.rerun()
 
@@ -386,7 +421,7 @@ def render_tab_detektif(df_hasil):
             if aksi == "otopsi":
                 st.markdown(f"### 🩺 Otopsi {ticker_inp} — {tanggal_inp}")
                 if ringkas:
-                    st.dataframe(pd.DataFrame([ringkas]), use_container_width=True, hide_index=True)
+                    st.dataframe(pd.DataFrame([ringkas]), width="stretch", hide_index=True)
                 st.markdown("**Ciri anomali yang terdeteksi mesin:**")
                 st.markdown("\n".join(f"- {x}" for x in ciri) if ciri else "- Tidak ada anomali besar; hari itu tenang.")
                 pertanyaan = f"Jelaskan secara naratif mengapa pergerakan {ticker_inp} pada {tanggal_inp} penting/tidak sebagai persiapan ledakan hari berikutnya."
@@ -431,7 +466,7 @@ def render_tab_detektif(df_hasil):
                     cw = next((c for c in ["Waktu Update", "Terakhir Update"] if c in gs.columns), gs.columns[0])
                     gs["_jam"] = gs[cw].astype(str).str.split(" ").str[-1].str[:5]
                     gs = gs[gs["_jam"] >= "14:00"]
-                    st.dataframe(gs[["_jam", "Harga (Rp)", "Volume", "Change (%)", "Tekanan Bandar"]].tail(20), use_container_width=True, hide_index=True)
+                    st.dataframe(gs[["_jam", "Harga (Rp)", "Volume", "Change (%)", "Tekanan Bandar"]].tail(20), width="stretch", hide_index=True)
                 pertanyaan = f"Analisis sesi akhir (14:00-tutup) {ticker_inp} pada {tanggal_inp}: ada persiapan mark-up apa?"
             else:
                 pertanyaan = f"Berdasarkan kasus {ticker_inp} {tanggal_inp} yang lolos radar, usulkan 1 rumus/filter BARU yang konkret."

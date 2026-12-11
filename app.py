@@ -78,13 +78,13 @@ if SKOR_RUMUS:
 if SUMBER_FUND:
     st.sidebar.caption(SUMBER_FUND)
 
-if st.sidebar.button("🔃 Sync & Muat Ulang Data Server", use_container_width=True):
+if st.sidebar.button("🔃 Sync & Muat Ulang Data Server", width="stretch"):
     with st.spinner("Menarik data terbaru dari Cloudflare R2..."):
         time.sleep(1)
     st.cache_data.clear()
     st.rerun()
 
-if st.sidebar.button("🔄 Refresh Sekarang", use_container_width=True, help="Bersihkan cache tampilan agar data terbaru termuat tanpa pindah tab."):
+if st.sidebar.button("🔄 Refresh Sekarang", width="stretch", help="Bersihkan cache tampilan agar data terbaru termuat tanpa pindah tab."):
     st.cache_data.clear()
     st.rerun()
 
