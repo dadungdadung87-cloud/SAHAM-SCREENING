@@ -1,116 +1,116 @@
 {
-    "stempel_data": "2026-12-14 15:44:01",
+    "stempel_data": "2026-12-15 15:40:01",
     "versi": "v6.2",
     "keranjang": {
         "RUMUS 1": [
             "ASPR",
-            "FUJI",
-            "ACES",
-            "PLAN",
-            "POLA"
+            "GULA",
+            "KRYA",
+            "RATU",
+            "LOPI"
         ],
         "RUMUS 2": [
-            "ASPR",
-            "FUJI",
-            "ACES",
-            "PLAN",
-            "INCI"
+            "KLIN",
+            "MGLV",
+            "EMAS",
+            "MPRO",
+            ""
         ],
         "RUMUS 3": [
             "ASPR",
-            "FUJI",
-            "PLAN",
-            "DOID",
-            "POLA"
+            "KRYA",
+            "RATU",
+            "TFAS",
+            "LOPI"
         ],
         "RUMUS 4": [
-            "BREN",
-            "PALM",
-            "MICE",
-            "LPCK",
-            "DAYA"
+            "HMSP",
+            "IATA",
+            "SUPA",
+            "PSKT",
+            "SKRN"
         ],
         "RUMUS 5": [
             "ASPR",
-            "FUJI",
-            "ACES",
-            "PLAN",
-            "POLA"
+            "GULA",
+            "KRYA",
+            "RATU",
+            "LOPI"
         ],
         "RUMUS 6": [
-            "POLA",
             "ASPR",
-            "FUJI",
-            "BREN",
-            "ACES"
+            "GULA",
+            "OKAS",
+            "HERO",
+            "HMSP"
         ],
         "RUMUS 7": [
-            "FUJI",
-            "PLAN",
-            "POLA",
-            "MINA",
-            "RATU"
+            "ASPR",
+            "RATU",
+            "LOPI",
+            "HERO",
+            "TAXI"
         ],
         "RUMUS 8": [
             "ASPR",
-            "FUJI",
-            "ACES",
-            "PLAN",
-            "POLA"
+            "GULA",
+            "TLKM",
+            "OKAS",
+            "LOPI"
         ],
         "RUMUS 9": [
             "ASPR",
-            "FUJI",
-            "ACES",
-            "PLAN",
-            "DOID"
+            "GULA",
+            "RATU",
+            "TFAS",
+            "KRYA"
         ]
     },
     "keranjang_top3": {
         "RUMUS 1": [
             "ASPR",
-            "FUJI",
-            "ACES"
+            "GULA",
+            "RATU"
         ],
         "RUMUS 2": [
-            "ASPR",
-            "FUJI",
-            "ACES"
+            "KLIN",
+            "MGLV",
+            "EMAS"
         ],
         "RUMUS 3": [
             "ASPR",
-            "FUJI",
-            "PLAN"
+            "KRYA",
+            "RATU"
         ],
         "RUMUS 4": [
-            "BREN",
-            "PALM",
-            "LPCK"
+            "HMSP",
+            "IATA",
+            "PSKT"
         ],
         "RUMUS 5": [
             "ASPR",
-            "FUJI",
-            "ACES"
+            "GULA",
+            "RATU"
         ],
         "RUMUS 6": [
             "ASPR",
-            "FUJI",
-            "POLA"
+            "GULA",
+            "OKAS"
         ],
         "RUMUS 7": [
-            "FUJI",
-            "PLAN",
-            "POLA"
+            "ASPR",
+            "RATU",
+            "LOPI"
         ],
         "RUMUS 8": [
             "ASPR",
-            "FUJI",
-            "PLAN"
+            "GULA",
+            "OKAS"
         ],
         "RUMUS 9": [
             "ASPR",
-            "FUJI",
-            "PLAN"
+            "GULA",
+            "RATU"
         ]
     }
 }

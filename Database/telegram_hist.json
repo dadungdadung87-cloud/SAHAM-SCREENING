@@ -1,18 +1,4 @@
 {
-  "2026-10-29": [
-    "AGII",
-    "AXIO",
-    "CBUT",
-    "CLAY",
-    "CSRA",
-    "INOV",
-    "KJEN",
-    "MANG",
-    "PBID",
-    "PTSN",
-    "SSMS",
-    "UNIQ"
-  ],
   "2026-10-30": [
     "ASII",
     "AWAN",
@@ -585,5 +571,26 @@
     "PLAN",
     "POLA",
     "RATU"
+  ],
+  "2026-12-15": [
+    "ASPR",
+    "EMAS",
+    "GULA",
+    "HERO",
+    "HMSP",
+    "IATA",
+    "KLIN",
+    "KRYA",
+    "LOPI",
+    "MGLV",
+    "MPRO",
+    "OKAS",
+    "PSKT",
+    "RATU",
+    "SKRN",
+    "SUPA",
+    "TAXI",
+    "TFAS",
+    "TLKM"
   ]
 }
