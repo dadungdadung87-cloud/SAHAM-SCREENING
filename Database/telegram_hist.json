@@ -1,22 +1,4 @@
 {
-  "2026-10-30": [
-    "ASII",
-    "AWAN",
-    "AXIO",
-    "BINA",
-    "CBUT",
-    "DKFT",
-    "DNET",
-    "FMII",
-    "HMSP",
-    "JSMR",
-    "LPIN",
-    "MARK",
-    "MKNT",
-    "NPGF",
-    "POWR",
-    "PTSP"
-  ],
   "2026-11-02": [
     "ADMR",
     "AKPI",
@@ -592,5 +574,25 @@
     "TAXI",
     "TFAS",
     "TLKM"
+  ],
+  "2026-12-16": [
+    "ACST",
+    "ASPR",
+    "BBSI",
+    "BHIT",
+    "DEWI",
+    "EURO",
+    "GTBO",
+    "IATA",
+    "ISAP",
+    "KRYA",
+    "LOPI",
+    "LPIN",
+    "MINA",
+    "OMRE",
+    "PCAR",
+    "RATU",
+    "RUNS",
+    "UNIQ"
   ]
 }
