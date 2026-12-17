@@ -1,21 +1,4 @@
 {
-  "2026-11-02": [
-    "ADMR",
-    "AKPI",
-    "ANDI",
-    "ASII",
-    "CBUT",
-    "DFAM",
-    "DKFT",
-    "JRPT",
-    "LSIP",
-    "MPMX",
-    "NFCX",
-    "NPGF",
-    "POWR",
-    "ROCK",
-    "WOMF"
-  ],
   "2026-11-03": [
     "AKPI",
     "BPFI",
@@ -594,5 +577,27 @@
     "RATU",
     "RUNS",
     "UNIQ"
+  ],
+  "2026-12-17": [
+    "ASLC",
+    "BEKS",
+    "BINA",
+    "EXCL",
+    "GTRA",
+    "IDEA",
+    "KPIG",
+    "MBMA",
+    "MNCN",
+    "MTMH",
+    "NETV",
+    "OBMD",
+    "OKAS",
+    "PRAY",
+    "PURA",
+    "RATU",
+    "SRAJ",
+    "SUPA",
+    "TBIG",
+    "TOOL"
   ]
 }

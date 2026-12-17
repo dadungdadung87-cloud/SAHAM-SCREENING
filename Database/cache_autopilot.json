@@ -1,116 +1,116 @@
 {
-    "stempel_data": "2026-12-16 15:44:01",
+    "stempel_data": "2026-12-17 15:44:01",
     "versi": "v6.2",
     "keranjang": {
         "RUMUS 1": [
-            "ASPR",
-            "DEWI",
+            "MTMH",
+            "ASLC",
             "RATU",
-            "MINA",
-            "LOPI"
+            "OBMD",
+            "PRAY"
         ],
         "RUMUS 2": [
-            "ACST",
-            "OMRE",
-            "GTBO",
-            "ISAP",
-            ""
+            "ASLC",
+            "SRAJ",
+            "KPIG",
+            "PURA",
+            "GTRA"
         ],
         "RUMUS 3": [
-            "ASPR",
             "RATU",
-            "IATA",
-            "MINA",
-            "LOPI"
+            "OKAS",
+            "TBIG",
+            "OBMD",
+            "MTMH"
         ],
         "RUMUS 4": [
-            "KRYA",
-            "PCAR",
-            "EURO",
-            "BBSI",
-            "BHIT"
+            "OKAS",
+            "SUPA",
+            "BINA",
+            "IDEA",
+            "MNCN"
         ],
         "RUMUS 5": [
-            "ASPR",
-            "DEWI",
+            "MTMH",
+            "ASLC",
             "RATU",
-            "MINA",
-            "LOPI"
+            "OKAS",
+            "PRAY"
         ],
         "RUMUS 6": [
-            "ASPR",
-            "DEWI",
-            "LPIN",
-            "UNIQ",
-            "RUNS"
+            "MBMA",
+            "NETV",
+            "OKAS",
+            "TBIG",
+            "SUPA"
         ],
         "RUMUS 7": [
-            "DEWI",
-            "MINA",
-            "LOPI",
-            "ACST",
-            "LPIN"
+            "ASLC",
+            "TBIG",
+            "OBMD",
+            "IDEA",
+            "TOOL"
         ],
         "RUMUS 8": [
-            "ASPR",
-            "DEWI",
-            "LOPI",
-            "LPIN",
-            "UNIQ"
+            "MBMA",
+            "OKAS",
+            "SUPA",
+            "EXCL",
+            "BEKS"
         ],
         "RUMUS 9": [
-            "IATA",
-            "ASPR",
-            "DEWI",
-            "MINA",
-            "RATU"
+            "RATU",
+            "ASLC",
+            "OKAS",
+            "TBIG",
+            "OBMD"
         ]
     },
     "keranjang_top3": {
         "RUMUS 1": [
-            "ASPR",
-            "DEWI",
-            "RATU"
+            "RATU",
+            "OBMD",
+            "ASLC"
         ],
         "RUMUS 2": [
-            "ACST",
-            "OMRE",
-            "GTBO"
+            "ASLC",
+            "KPIG",
+            "PURA"
         ],
         "RUMUS 3": [
-            "ASPR",
             "RATU",
-            "MINA"
+            "OBMD",
+            "TBIG"
         ],
         "RUMUS 4": [
-            "KRYA",
-            "EURO",
-            "PCAR"
+            "OKAS",
+            "SUPA",
+            "IDEA"
         ],
         "RUMUS 5": [
-            "ASPR",
-            "DEWI",
-            "RATU"
+            "ASLC",
+            "RATU",
+            "OKAS"
         ],
         "RUMUS 6": [
-            "ASPR",
-            "DEWI",
-            "LPIN"
+            "TBIG",
+            "OKAS",
+            "MBMA"
         ],
         "RUMUS 7": [
-            "DEWI",
-            "MINA",
-            "LOPI"
+            "ASLC",
+            "TBIG",
+            "OBMD"
         ],
         "RUMUS 8": [
-            "DEWI",
-            "ASPR",
-            "LOPI"
+            "OKAS",
+            "MBMA",
+            "SUPA"
         ],
         "RUMUS 9": [
-            "ASPR",
-            "DEWI",
-            "RATU"
+            "ASLC",
+            "RATU",
+            "OBMD"
         ]
     }
 }
