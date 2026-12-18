@@ -1,18 +1,4 @@
 {
-  "2026-11-03": [
-    "AKPI",
-    "BPFI",
-    "BSWD",
-    "DAYA",
-    "DKFT",
-    "JRPT",
-    "KINO",
-    "MIDI",
-    "MPMX",
-    "NFCX",
-    "NPGF",
-    "TMPO"
-  ],
   "2026-11-04": [
     "ADMR",
     "AKPI",
@@ -599,5 +585,25 @@
     "SUPA",
     "TBIG",
     "TOOL"
+  ],
+  "2026-12-18": [
+    "BMRI",
+    "BMSR",
+    "BTEK",
+    "BUDI",
+    "ESTA",
+    "GOLD",
+    "HERO",
+    "INDO",
+    "KKGI",
+    "KPIG",
+    "MGLV",
+    "MINA",
+    "PEGE",
+    "POLA",
+    "SOSS",
+    "SRTG",
+    "SUPA",
+    "ZONE"
   ]
 }
