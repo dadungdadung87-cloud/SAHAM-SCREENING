@@ -1,116 +1,116 @@
 {
-    "stempel_data": "2026-12-22 15:44:01",
+    "stempel_data": "2026-12-23 15:44:01",
     "versi": "v6.2",
     "keranjang": {
         "RUMUS 1": [
+            "IDEA",
             "RATU",
-            "ASPR",
-            "BUDI",
-            "PTRO",
-            "CHIP"
+            "WGSH",
+            "WIIM",
+            "SINI"
         ],
         "RUMUS 2": [
-            "ASPR",
-            "BUDI",
-            "GRPM",
-            "BLTA",
+            "ACST",
+            "ATIC",
+            "INPS",
+            "",
             ""
         ],
         "RUMUS 3": [
-            "ASPR",
+            "IDEA",
             "RATU",
-            "BDKR",
             "PTRO",
-            "DOID"
+            "POLA",
+            "WGSH"
         ],
         "RUMUS 4": [
-            "KPIG",
-            "EPMT",
-            "OLIV",
-            "KKGI",
-            "SURI"
+            "IDEA",
+            "VICI",
+            "WOMF",
+            "BBKP",
+            "PICO"
         ],
         "RUMUS 5": [
+            "IDEA",
             "RATU",
-            "ASPR",
-            "BUDI",
-            "CHIP",
-            "JAYA"
+            "WGSH",
+            "WIIM",
+            "ACST"
         ],
         "RUMUS 6": [
-            "ASPR",
-            "BUDI",
-            "CHIP",
+            "IDEA",
             "POLA",
-            "ANDI"
+            "WGSH",
+            "WIIM",
+            "PSKT"
         ],
         "RUMUS 7": [
-            "RATU",
-            "ASPR",
-            "BUDI",
-            "CHIP",
-            "KDSI"
+            "IDEA",
+            "POLA",
+            "LINK",
+            "YOII",
+            "BSWD"
         ],
         "RUMUS 8": [
-            "ASPR",
+            "IDEA",
             "RATU",
-            "BDKR",
-            "POLA",
-            "BEKS"
+            "WGSH",
+            "WIIM",
+            "ACST"
         ],
         "RUMUS 9": [
             "RATU",
-            "ASPR",
-            "BDKR",
-            "DOID",
-            "PTRO"
+            "IDEA",
+            "PTRO",
+            "POLA",
+            "WGSH"
         ]
     },
     "keranjang_top3": {
         "RUMUS 1": [
+            "IDEA",
             "RATU",
-            "ASPR",
-            "BUDI"
+            "WGSH"
         ],
         "RUMUS 2": [
-            "ASPR",
-            "BUDI",
-            "GRPM"
+            "ACST",
+            "ATIC",
+            "INPS"
         ],
         "RUMUS 3": [
+            "IDEA",
             "RATU",
-            "ASPR",
-            "BDKR"
+            "WGSH"
         ],
         "RUMUS 4": [
-            "KPIG",
-            "EPMT",
-            "OLIV"
+            "IDEA",
+            "VICI",
+            "PICO"
         ],
         "RUMUS 5": [
+            "IDEA",
             "RATU",
-            "ASPR",
-            "BUDI"
+            "WIIM"
         ],
         "RUMUS 6": [
-            "ASPR",
-            "BUDI",
-            "POLA"
+            "IDEA",
+            "WGSH",
+            "WIIM"
         ],
         "RUMUS 7": [
-            "RATU",
-            "ASPR",
-            "BUDI"
+            "IDEA",
+            "POLA",
+            "LINK"
         ],
         "RUMUS 8": [
+            "IDEA",
             "RATU",
-            "ASPR",
-            "BDKR"
+            "WGSH"
         ],
         "RUMUS 9": [
+            "IDEA",
             "RATU",
-            "ASPR",
-            "BDKR"
+            "WGSH"
         ]
     }
 }

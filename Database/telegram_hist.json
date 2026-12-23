@@ -1,29 +1,4 @@
 {
-  "2026-11-06": [
-    "AEGS",
-    "AIMS",
-    "AISA",
-    "AKPI",
-    "ASBI",
-    "ASGR",
-    "ASPR",
-    "BAJA",
-    "BPTR",
-    "CSRA",
-    "DUTI",
-    "ENAK",
-    "FORE",
-    "ICBP",
-    "INDO",
-    "LSIP",
-    "NASI",
-    "PBID",
-    "POLA",
-    "POLU",
-    "SAGE",
-    "SMAR",
-    "YUPI"
-  ],
   "2026-11-09": [
     "AKPI",
     "AKSI",
@@ -587,5 +562,25 @@
     "PTRO",
     "RATU",
     "SURI"
+  ],
+  "2026-12-23": [
+    "ACST",
+    "ATIC",
+    "BBKP",
+    "BSWD",
+    "IDEA",
+    "INPS",
+    "LINK",
+    "PICO",
+    "POLA",
+    "PSKT",
+    "PTRO",
+    "RATU",
+    "SINI",
+    "VICI",
+    "WGSH",
+    "WIIM",
+    "WOMF",
+    "YOII"
   ]
 }
