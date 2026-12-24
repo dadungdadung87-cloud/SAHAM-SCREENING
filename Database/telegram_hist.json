@@ -1,28 +1,4 @@
 {
-  "2026-11-09": [
-    "AKPI",
-    "AKSI",
-    "ANDI",
-    "ASII",
-    "ASPR",
-    "BABY",
-    "CBRE",
-    "CHEM",
-    "HRME",
-    "IBOS",
-    "KJEN",
-    "NASI",
-    "PBID",
-    "PGAS",
-    "PTSP",
-    "SOTS",
-    "SRTG",
-    "SSTM",
-    "TGUK",
-    "UANG",
-    "UNIQ",
-    "WIRG"
-  ],
   "2026-11-10": [
     "AKKU",
     "ALII",
@@ -582,5 +558,6 @@
     "WIIM",
     "WOMF",
     "YOII"
-  ]
+  ],
+  "2026-12-24": []
 }
