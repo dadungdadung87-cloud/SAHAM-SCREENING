@@ -1,27 +1,4 @@
 {
-  "2026-11-10": [
-    "AKKU",
-    "ALII",
-    "ARCI",
-    "ASII",
-    "ASPR",
-    "AXIO",
-    "BBLD",
-    "BCAP",
-    "FOLK",
-    "HELI",
-    "KAEF",
-    "KBLV",
-    "KRYA",
-    "LPIN",
-    "MMLP",
-    "PTIS",
-    "PTSP",
-    "RUNS",
-    "SMKM",
-    "TCID",
-    "UNIQ"
-  ],
   "2026-11-11": [
     "AGAR",
     "BEER",
@@ -559,5 +536,6 @@
     "WOMF",
     "YOII"
   ],
-  "2026-12-24": []
+  "2026-12-24": [],
+  "2026-12-25": []
 }
