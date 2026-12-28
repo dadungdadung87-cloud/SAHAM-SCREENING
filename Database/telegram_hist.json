@@ -1,22 +1,4 @@
 {
-  "2026-11-11": [
-    "AGAR",
-    "BEER",
-    "CBUT",
-    "ICBP",
-    "KJEN",
-    "KSIX",
-    "MBAP",
-    "MYOR",
-    "OLIV",
-    "PGLI",
-    "RAJA",
-    "RUNS",
-    "SCNP",
-    "SKBM",
-    "TRUS",
-    "WMUU"
-  ],
   "2026-11-12": [],
   "2026-11-13": [
     "ALDO",
@@ -537,5 +519,27 @@
     "YOII"
   ],
   "2026-12-24": [],
-  "2026-12-25": []
+  "2026-12-25": [],
+  "2026-12-28": [
+    "ASDM",
+    "BREN",
+    "BUDI",
+    "DGNS",
+    "FILM",
+    "IDEA",
+    "LMPI",
+    "LPIN",
+    "MTMH",
+    "NOBU",
+    "OILS",
+    "PCAR",
+    "POLA",
+    "PTRO",
+    "RMKE",
+    "SINI",
+    "SSMS",
+    "STTP",
+    "TRUS",
+    "YOII"
+  ]
 }
